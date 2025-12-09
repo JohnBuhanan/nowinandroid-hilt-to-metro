@@ -16,19 +16,14 @@
 
 package com.google.samples.apps.nowinandroid.di
 
-import android.app.Activity
 import android.util.Log
-import android.view.Window
-import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.JankStats.OnFrameListener
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ActivityComponent
+import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
 
-@Module
-@InstallIn(ActivityComponent::class)
-object JankStatsModule {
+@ContributesTo(ActivityScope::class)
+interface JankStatsModule {
     @Provides
     fun providesOnFrameListener(): OnFrameListener = OnFrameListener { frameData ->
         // Make sure to only log janky frames.
@@ -38,12 +33,12 @@ object JankStatsModule {
         }
     }
 
-    @Provides
-    fun providesWindow(activity: Activity): Window = activity.window
-
-    @Provides
-    fun providesJankStats(
-        window: Window,
-        frameListener: OnFrameListener,
-    ): JankStats = JankStats.createAndTrack(window, frameListener)
+//    @Provides
+//    fun providesWindow(activity: Activity): Window = activity.window
+//
+//    @Provides
+//    fun providesJankStats(
+//        window: Window,
+//        frameListener: OnFrameListener,
+//    ): JankStats = JankStats.createAndTrack(window, frameListener)
 }

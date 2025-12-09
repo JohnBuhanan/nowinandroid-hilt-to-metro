@@ -16,6 +16,7 @@
 
 import com.android.build.gradle.api.AndroidBasePlugin
 import com.google.samples.apps.nowinandroid.libs
+import dev.zacsweers.metro.gradle.MetroGradleSubplugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
@@ -53,10 +54,11 @@ class HiltConventionPlugin : Plugin<Project> {
 }
 
 private fun Project.metro() {
+    apply<MetroGradleSubplugin>()
 }
 
 private fun Project.hilt() {
-    apply(plugin = "com.google.devtools.ksp")
+    apply(plugin = "dev.google.devtools.ksp")
 
     pluginManager.withPlugin("com.android.base") {
         apply(plugin = "dagger.hilt.android.plugin")

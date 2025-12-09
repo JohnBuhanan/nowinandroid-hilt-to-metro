@@ -20,18 +20,26 @@ import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy.Builder
+import androidx.work.Configuration
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import com.google.samples.apps.nowinandroid.di.NiaGraph
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
 import dagger.hilt.android.HiltAndroidApp
+import dev.zacsweers.metro.createGraphFactory
 import javax.inject.Inject
 
 /**
  * [Application] class for NiA
  */
 @HiltAndroidApp
-class NiaApplication : Application(), ImageLoaderFactory {
+class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider {
+    val appGraph by lazy { createGraphFactory<NiaGraph.Factory>().create(this) }
+
+    override val workManagerConfiguration: Configuration
+        get() = appGraph.workManagerConfiguration
+
     @Inject
     lateinit var imageLoader: dagger.Lazy<ImageLoader>
 
