@@ -10,7 +10,7 @@ import coil.ImageLoader
 import com.google.samples.apps.nowinandroid.NiaApplication
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
 import com.google.samples.nowinandroid.core.metro.application.AppGraph
-import com.google.samples.nowinandroid.core.metro.application.ApplicationContext
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides

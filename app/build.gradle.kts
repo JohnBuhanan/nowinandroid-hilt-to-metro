@@ -114,7 +114,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.guava)
     implementation(libs.coil.kt)
     implementation(libs.kotlinx.serialization.json)
-
+    implementation(libs.metro.runtime)
 
 
     debugImplementation(libs.androidx.compose.ui.testManifest)

@@ -58,7 +58,7 @@ private fun Project.metro() {
 }
 
 private fun Project.hilt() {
-    apply(plugin = "dev.google.devtools.ksp")
+    apply(plugin = "com.google.devtools.ksp")
 
     pluginManager.withPlugin("com.android.base") {
         apply(plugin = "dagger.hilt.android.plugin")
