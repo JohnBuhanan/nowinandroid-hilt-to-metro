@@ -24,7 +24,10 @@ import org.gradle.kotlin.dsl.dependencies
 class HiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            val useMetro = findProperty("useMetro")?.toString()?.toBoolean() ?: false
+            val useMetro = providers.gradleProperty("useMetro")
+                .map { it.toBoolean() }
+                .getOrElse(false)
+
             if (useMetro) {
                 metro()
             } else {
@@ -40,7 +43,6 @@ class HiltConventionPlugin : Plugin<Project> {
 
             /** Add support for Android modules, based on [AndroidBasePlugin] */
             pluginManager.withPlugin("com.android.base") {
-                apply(plugin = "dagger.hilt.android.plugin")
                 dependencies {
                     "implementation"(libs.findLibrary("hilt.android").get())
                     "implementation"(project(":core:metro"))
@@ -51,11 +53,14 @@ class HiltConventionPlugin : Plugin<Project> {
 }
 
 private fun Project.metro() {
-
 }
 
 private fun Project.hilt() {
     apply(plugin = "com.google.devtools.ksp")
+
+    pluginManager.withPlugin("com.android.base") {
+        apply(plugin = "dagger.hilt.android.plugin")
+    }
 
     dependencies {
         "ksp"(libs.findLibrary("hilt.compiler").get())

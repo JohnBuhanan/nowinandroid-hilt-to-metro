@@ -21,13 +21,20 @@ plugins {
 
 android {
     defaultConfig {
-        testInstrumentationRunner = "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
+        testInstrumentationRunner =
+            "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
     }
     namespace = "com.google.samples.apps.nowinandroid.sync"
 }
 
 dependencies {
-    ksp(libs.hilt.ext.compiler)
+    val useMetro = providers.gradleProperty("useMetro")
+        .map { it.toBoolean() }
+        .getOrElse(false)
+
+    if (!useMetro) {
+        add("ksp", libs.hilt.ext.compiler)
+    }
 
     implementation(libs.androidx.tracing.ktx)
     implementation(libs.androidx.work.ktx)
