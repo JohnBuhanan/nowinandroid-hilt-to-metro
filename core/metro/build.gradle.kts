@@ -17,7 +17,6 @@
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.compose)
-    id("dev.zacsweers.metro")
 }
 
 android {
@@ -30,5 +29,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewModelCompose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.ktx)
-//    implementation(libs.hilt.android)
+    implementation(libs.hilt.android)
+    implementation(libs.metro.runtime)
 }
