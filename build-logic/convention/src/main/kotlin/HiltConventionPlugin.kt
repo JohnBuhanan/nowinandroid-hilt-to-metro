@@ -24,10 +24,11 @@ import org.gradle.kotlin.dsl.dependencies
 class HiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            apply(plugin = "com.google.devtools.ksp")
-
-            dependencies {
-                "ksp"(libs.findLibrary("hilt.compiler").get())
+            val useMetro = findProperty("useMetro")?.toString()?.toBoolean() ?: false
+            if (useMetro) {
+                metro()
+            } else {
+                hilt()
             }
 
             // Add support for Jvm Module, base on org.jetbrains.kotlin.jvm
@@ -45,5 +46,17 @@ class HiltConventionPlugin : Plugin<Project> {
                 }
             }
         }
+    }
+}
+
+private fun Project.metro() {
+
+}
+
+private fun Project.hilt() {
+    apply(plugin = "com.google.devtools.ksp")
+
+    dependencies {
+        "ksp"(libs.findLibrary("hilt.compiler").get())
     }
 }
