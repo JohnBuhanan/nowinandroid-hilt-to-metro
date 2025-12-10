@@ -17,9 +17,11 @@
 import com.android.build.gradle.api.AndroidBasePlugin
 import com.google.samples.apps.nowinandroid.libs
 import dev.zacsweers.metro.gradle.MetroGradleSubplugin
+import dev.zacsweers.metro.gradle.MetroPluginExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
+import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
 class HiltConventionPlugin : Plugin<Project> {
@@ -55,6 +57,12 @@ class HiltConventionPlugin : Plugin<Project> {
 
 private fun Project.metro() {
     apply<MetroGradleSubplugin>()
+
+    configure<MetroPluginExtension> {
+        interop {
+            includeDagger()
+        }
+    }
 }
 
 private fun Project.hilt() {

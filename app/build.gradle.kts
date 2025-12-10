@@ -92,6 +92,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.data)
     implementation(projects.core.model)
+    implementation(projects.core.network)
     implementation(projects.core.analytics)
     implementation(projects.sync.work)
 

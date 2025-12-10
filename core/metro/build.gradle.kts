@@ -36,11 +36,12 @@ android {
 }
 
 dependencies {
+    api(libs.metro.runtime)
+
     implementation(libs.javax.inject)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewModelCompose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.android)
-    implementation(libs.metro.runtime)
 }

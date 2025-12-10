@@ -14,7 +14,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
+import javax.inject.Singleton
 
+// This graph is scoped for AppScope and Singleton
+@Singleton
 @DependencyGraph(scope = AppScope::class)
 interface NiaGraph : AppGraph, ActivityGraph.Factory {
     val imageLoader: Lazy<ImageLoader>
