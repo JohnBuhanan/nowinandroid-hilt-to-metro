@@ -7,10 +7,12 @@ import dev.zacsweers.metro.Provider
 import kotlin.reflect.KClass
 
 @GraphExtension(ActivityScope::class)
-interface ActivityGraph {
+interface ActivityGraph : ActivityProvider {
     val activityProviders: Map<KClass<out Activity>, Provider<Activity>>
 
-    val currentActivity: CurrentActivity
+
+//
+//    val activity: Lazy<Activity>
 
     @GraphExtension.Factory
     fun interface Factory {
