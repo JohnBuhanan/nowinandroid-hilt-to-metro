@@ -48,7 +48,7 @@ class MetroAppComponentFactory : AppComponentFactory() {
             ?: return super.instantiateActivityCompat(cl, className, intent)
 
         val activity = provider()
-        activityGraph.currentActivity.setInstance(activity)
+//        activityGraph.currentActivity.setInstance(activity)
 
         return activity
     }

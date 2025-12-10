@@ -11,7 +11,7 @@ import kotlin.reflect.KClass
 interface ActivityGraph {
     val activityProviders: Map<KClass<out Activity>, Provider<Activity>>
 
-    val currentActivity: CurrentActivity
+//    val currentActivity: CurrentActivity
 
     @GraphExtension.Factory
     fun interface Factory {

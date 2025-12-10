@@ -16,6 +16,7 @@
 
 package com.google.samples.apps.nowinandroid
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -44,7 +45,11 @@ import com.google.samples.apps.nowinandroid.core.ui.LocalTimeZone
 import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
+import com.google.samples.nowinandroid.core.metro.activity.ActivityKey
+import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
 import dagger.hilt.android.AndroidEntryPoint
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -52,6 +57,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@ContributesIntoMap(ActivityScope::class, binding<Activity>())
+@ActivityKey(MainActivity::class)
+@dev.zacsweers.metro.Inject
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
