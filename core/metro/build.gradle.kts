@@ -19,8 +19,20 @@ plugins {
     alias(libs.plugins.nowinandroid.android.library.compose)
 }
 
+val useMetro = providers.gradleProperty("useMetro")
+    .map { it.toBoolean() }
+    .getOrElse(false)
+
 android {
     namespace = "com.google.samples.apps.nowinandroid.core.metro"
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        buildConfigField("boolean", "USE_METRO", "$useMetro")
+    }
 }
 
 dependencies {

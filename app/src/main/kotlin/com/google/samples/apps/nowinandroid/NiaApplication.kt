@@ -26,6 +26,7 @@ import coil.ImageLoaderFactory
 import com.google.samples.apps.nowinandroid.di.NiaGraph
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
+import com.google.samples.nowinandroid.core.metro.MetroConfig
 import dagger.hilt.android.HiltAndroidApp
 import dev.zacsweers.metro.createGraphFactory
 import javax.inject.Inject
@@ -36,6 +37,12 @@ import javax.inject.Inject
 @HiltAndroidApp
 class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider {
     val appGraph by lazy { createGraphFactory<NiaGraph.Factory>().create(this) }
+
+    init {
+        if (MetroConfig.USE_METRO) {
+            appGraph.inject(this)
+        }
+    }
 
     override val workManagerConfiguration: Configuration
         get() = appGraph.workManagerConfiguration
