@@ -7,6 +7,7 @@
 package com.google.samples.nowinandroid.core.metro.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.CreationExtras
 import dev.zacsweers.metro.MapKey
 import kotlin.reflect.KClass
 
@@ -15,3 +16,12 @@ import kotlin.reflect.KClass
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
 annotation class ViewModelKey(val value: KClass<out ViewModel>)
+
+@MapKey
+@Target(AnnotationTarget.CLASS)
+@Retention(AnnotationRetention.RUNTIME)
+annotation class ViewModelAssistedFactoryKey(val value: KClass<out ViewModel>)
+
+interface ViewModelAssistedFactory {
+    fun create(extras: CreationExtras): ViewModel
+}

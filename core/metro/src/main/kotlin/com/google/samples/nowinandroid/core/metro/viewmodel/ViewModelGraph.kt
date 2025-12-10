@@ -18,10 +18,16 @@ import dev.zacsweers.metro.Provider
 import dev.zacsweers.metro.Provides
 import kotlin.reflect.KClass
 
-@GraphExtension(ViewModelScope::class)
-interface ViewModelGraph {
-    @Multibinds
+interface MetroViewModelMultibindings {
+    @Multibinds(allowEmpty = true)
     val viewModelProviders: Map<KClass<out ViewModel>, Provider<ViewModel>>
+
+    @Multibinds(allowEmpty = true)
+    val assistedFactoryProviders: Map<KClass<out ViewModel>, Provider<ViewModelAssistedFactory>>
+}
+
+@GraphExtension(ViewModelScope::class)
+interface ViewModelGraph : MetroViewModelMultibindings {
 
     @Provides
     fun provideApplication(creationExtras: CreationExtras): Application =

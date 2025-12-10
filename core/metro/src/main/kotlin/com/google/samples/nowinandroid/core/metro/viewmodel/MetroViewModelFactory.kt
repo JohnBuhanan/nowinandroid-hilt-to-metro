@@ -23,6 +23,7 @@ import com.google.samples.nowinandroid.core.metro.application.AppGraph
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
+import kotlin.reflect.KClass
 
 /**
  * A [androidx.lifecycle.ViewModelProvider.Factory] that uses an injected map of [kotlin.reflect.KClass] to [Provider] of [androidx.lifecycle.ViewModel]
@@ -31,17 +32,18 @@ import dev.zacsweers.metro.Inject
 @ContributesBinding(AppScope::class)
 @Inject
 class MetroViewModelFactory(val appGraph: AppGraph) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+    override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T {
         val viewModelGraph = viewModelGraph(extras)
 
-        println(viewModelGraph.viewModelProviders)
+        viewModelGraph.assistedFactoryProviders[modelClass]?.let { factory ->
+            return factory().create(extras) as T
+        }
 
-        val provider =
-            viewModelGraph.viewModelProviders[modelClass.kotlin]
-                ?: throw IllegalArgumentException("Unknown model class $modelClass")
+        viewModelGraph.viewModelProviders[modelClass]?.let { provider ->
+            return provider() as T
+        }
 
-        @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-        return modelClass.cast(provider())
+        throw IllegalArgumentException("Unknown model class $modelClass")
     }
 
     fun viewModelGraph(extras: CreationExtras): ViewModelGraph =
