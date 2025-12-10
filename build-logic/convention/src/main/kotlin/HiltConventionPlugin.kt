@@ -14,6 +14,9 @@
  *   limitations under the License.
  */
 
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.LibraryExtension
 import com.android.build.gradle.api.AndroidBasePlugin
 import com.google.samples.apps.nowinandroid.libs
 import dev.zacsweers.metro.gradle.MetroGradleSubplugin
@@ -23,6 +26,7 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.findByType
 
 class HiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -46,12 +50,27 @@ class HiltConventionPlugin : Plugin<Project> {
 
             /** Add support for Android modules, based on [AndroidBasePlugin] */
             pluginManager.withPlugin("com.android.base") {
+                // Configure conditional source sets for Metro/Hilt
+                configureAndroidSourceSets(useMetro)
+
                 dependencies {
                     "implementation"(libs.findLibrary("hilt.android").get())
                     "implementation"(project(":core:metro"))
                 }
             }
         }
+    }
+}
+
+private fun Project.configureAndroidSourceSets(useMetro: Boolean) {
+    val sourceDir = if (useMetro) "src/metro/kotlin" else "src/hilt/kotlin"
+
+    extensions.findByType<LibraryExtension>()?.sourceSets {
+        getByName("main").java.srcDir(sourceDir)
+    }
+
+    extensions.findByType<ApplicationExtension>()?.sourceSets {
+        getByName("main").java.srcDir(sourceDir)
     }
 }
 
@@ -74,5 +93,7 @@ private fun Project.hilt() {
 
     dependencies {
         "ksp"(libs.findLibrary("hilt.compiler").get())
+        // Add Metro runtime to KSP classpath so Hilt processors can resolve Metro annotations
+        "ksp"(libs.findLibrary("metro.runtime").get())
     }
 }
