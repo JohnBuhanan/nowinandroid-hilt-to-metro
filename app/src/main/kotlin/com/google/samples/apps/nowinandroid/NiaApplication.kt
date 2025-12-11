@@ -27,6 +27,7 @@ import com.google.samples.apps.nowinandroid.di.NiaGraph
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
 import com.google.samples.nowinandroid.core.metro.MetroConfig
+import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import dev.zacsweers.metro.createGraphFactory
 import javax.inject.Inject
@@ -44,14 +45,16 @@ class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider
         }
     }
 
-    override val workManagerConfiguration: Configuration
-        get() = appGraph.workManagerConfiguration
-
     @Inject
-    lateinit var imageLoader: dagger.Lazy<ImageLoader>
+    lateinit var imageLoader: Lazy<ImageLoader>
 
     @Inject
     lateinit var profileVerifierLogger: ProfileVerifierLogger
+
+    @Inject
+    lateinit var injectedConfiguration: Lazy<Configuration>
+    override val workManagerConfiguration: Configuration
+        get() = injectedConfiguration.get()
 
     override fun onCreate() {
         super.onCreate()

@@ -36,7 +36,7 @@ import kotlin.reflect.KClass
 @SingleIn(AppScope::class)
 @Inject
 class MetroWorkerFactory(
-    private val workerFactories: Map<KClass<out ListenableWorker>, @JvmSuppressWildcards WorkerAssistedFactory<out ListenableWorker>>,
+    private val workerFactories: Map<KClass<out ListenableWorker>, WorkerAssistedFactory<out ListenableWorker>>,
 ) : WorkerFactory() {
 
     override fun createWorker(
