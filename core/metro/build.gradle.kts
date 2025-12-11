@@ -17,6 +17,7 @@
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.compose)
+    id("dev.zacsweers.metro")
 }
 
 val useMetro = providers.gradleProperty("useMetro")
