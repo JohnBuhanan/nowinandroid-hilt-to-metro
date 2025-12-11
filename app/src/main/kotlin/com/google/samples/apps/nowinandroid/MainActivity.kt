@@ -48,7 +48,6 @@ import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
 import com.google.samples.nowinandroid.core.metro.activity.ActivityKey
 import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
-import com.google.samples.nowinandroid.core.metro.viewmodel.MetroViewModelFactory
 import dagger.hilt.android.AndroidEntryPoint
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -57,7 +56,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import java.util.Optional
 import javax.inject.Inject
+import kotlin.jvm.optionals.getOrDefault
 
 @ContributesIntoMap(ActivityScope::class, binding<Activity>())
 @ActivityKey(MainActivity::class)
@@ -83,11 +84,12 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var userNewsResourceRepository: UserNewsResourceRepository
 
+    // Conditionally injected only when useMetro=true
     @Inject
-    lateinit var viewModelFactory: MetroViewModelFactory
+    lateinit var metroViewModelFactory: Optional<ViewModelProvider.Factory>
 
     override val defaultViewModelProviderFactory: ViewModelProvider.Factory
-        get() = viewModelFactory
+        get() = metroViewModelFactory.getOrDefault(super.defaultViewModelProviderFactory)
 
     private val viewModel: MainActivityViewModel by viewModels()
 
