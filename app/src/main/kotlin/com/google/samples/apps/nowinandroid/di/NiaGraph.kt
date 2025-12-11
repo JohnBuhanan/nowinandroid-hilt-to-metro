@@ -6,7 +6,6 @@ package com.google.samples.apps.nowinandroid.di
 
 import android.app.Application
 import android.content.Context
-import androidx.work.Configuration
 import coil.ImageLoader
 import com.google.samples.apps.nowinandroid.NiaApplication
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
@@ -24,8 +23,6 @@ interface NiaGraph : AppGraph, ActivityGraph.Factory {
     val imageLoader: Lazy<ImageLoader>
 
     val profileVerifierLogger: ProfileVerifierLogger
-
-    val workManagerConfiguration: Configuration
 
     fun inject(application: NiaApplication)
 

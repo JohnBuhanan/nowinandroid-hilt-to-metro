@@ -18,12 +18,21 @@ package com.google.samples.nowinandroid.core.metro.application
 
 import android.app.Application
 import android.content.Context
+import androidx.work.Configuration
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelGraph
-import com.google.samples.nowinandroid.core.metro.worker.WorkerGraph
+import com.google.samples.nowinandroid.core.metro.worker.MetroWorkerFactory
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.Provides
 
-interface AppGraph : ViewModelGraph.Factory, WorkerGraph {
+interface AppGraph : ViewModelGraph.Factory {
+
+    @Provides
+    fun provideConfiguration(workerFactory: MetroWorkerFactory): Configuration {
+        return Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
+    }
+
     @ApplicationContext
     @Provides
     fun provideApplicationContext(@ApplicationContext application: Application): Context =
