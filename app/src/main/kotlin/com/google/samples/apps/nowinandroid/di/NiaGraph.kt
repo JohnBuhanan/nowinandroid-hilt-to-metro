@@ -5,6 +5,7 @@
 package com.google.samples.apps.nowinandroid.di
 
 import android.app.Application
+import android.content.Context
 import androidx.work.Configuration
 import coil.ImageLoader
 import com.google.samples.apps.nowinandroid.NiaApplication
@@ -33,7 +34,8 @@ interface NiaGraph : AppGraph, ActivityGraph.Factory {
         fun create(@ApplicationContext @Provides application: Application): NiaGraph
     }
 
-//    @ApplicationContext
-//    @Provides
-//    fun provideApplicationContextQualified(application: Application): Application = application
+    @ApplicationContext
+    @Provides
+    fun provideApplicationContextQualified(@ApplicationContext application: Application): Context =
+        application
 }
