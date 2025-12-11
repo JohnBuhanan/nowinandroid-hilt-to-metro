@@ -18,24 +18,12 @@ package com.google.samples.nowinandroid.core.metro.application
 
 import android.app.Application
 import android.content.Context
-import androidx.work.ListenableWorker
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelGraph
-import com.google.samples.nowinandroid.core.metro.worker.WorkerAssistedFactory
 import com.google.samples.nowinandroid.core.metro.worker.WorkerGraph
 import dagger.hilt.android.qualifiers.ApplicationContext
-
-import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Provides
-import kotlin.reflect.KClass
 
 interface AppGraph : ViewModelGraph.Factory, WorkerGraph {
-    /**
-     * A multibinding map of worker classes to their assisted factories accessible for
-     * [MetroWorkerFactory].
-     */
-    @Multibinds
-    val workerFactories: Map<KClass<out ListenableWorker>, WorkerAssistedFactory<out ListenableWorker>>
-
     @ApplicationContext
     @Provides
     fun provideApplicationContext(@ApplicationContext application: Application): Context =
