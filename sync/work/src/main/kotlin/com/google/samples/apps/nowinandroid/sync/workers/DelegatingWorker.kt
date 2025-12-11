@@ -26,6 +26,8 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
 import kotlin.reflect.KClass
 
 /**
@@ -33,6 +35,7 @@ import kotlin.reflect.KClass
  */
 @EntryPoint
 @InstallIn(SingletonComponent::class)
+@ContributesTo(AppScope::class)
 interface HiltWorkerFactoryEntryPoint {
     fun hiltWorkerFactory(): HiltWorkerFactory
 }

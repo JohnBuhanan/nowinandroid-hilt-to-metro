@@ -45,6 +45,7 @@ class HiltConventionPlugin : Plugin<Project> {
             pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
                 dependencies {
                     "implementation"(libs.findLibrary("hilt.core").get())
+                    "implementation"(libs.findLibrary("metro.runtime").get())
                 }
             }
 
@@ -93,7 +94,5 @@ private fun Project.hilt() {
 
     dependencies {
         "ksp"(libs.findLibrary("hilt.compiler").get())
-        // Add Metro runtime to KSP classpath so Hilt processors can resolve Metro annotations
-        "ksp"(libs.findLibrary("metro.runtime").get())
     }
 }
