@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
+import com.google.samples.nowinandroid.core.metro.viewmodel.metroViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable data class TopicRoute(val id: String)
@@ -45,11 +46,10 @@ fun NavGraphBuilder.topicScreen(
             showBackButton = showBackButton,
             onBackClick = onBackClick,
             onTopicClick = onTopicClick,
-            viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(
-                key = id,
-            ) { factory ->
+            viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(key = id) { factory ->
                 factory.create(id)
             },
         )
+//        metroViewModel<>()
     }
 }
