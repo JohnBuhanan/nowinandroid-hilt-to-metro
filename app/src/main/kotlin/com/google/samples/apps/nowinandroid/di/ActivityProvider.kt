@@ -14,7 +14,9 @@ import dagger.hilt.migration.DisableInstallInCheck
 interface ActivityProvider {
     val currentActivity: CurrentActivity
 
-    @Provides
-    fun provideActivity(currentActivity: CurrentActivity): Activity =
-        currentActivity.instance
+    companion object {
+        @Provides
+        fun provideActivity(currentActivity: CurrentActivity): Activity =
+            currentActivity.instance
+    }
 }
