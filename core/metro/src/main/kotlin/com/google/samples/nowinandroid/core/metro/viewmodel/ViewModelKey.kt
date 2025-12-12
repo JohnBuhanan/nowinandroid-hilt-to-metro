@@ -7,7 +7,6 @@
 package com.google.samples.nowinandroid.core.metro.viewmodel
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.CreationExtras
 import dev.zacsweers.metro.MapKey
 import kotlin.reflect.KClass
 
@@ -17,11 +16,15 @@ import kotlin.reflect.KClass
 @Retention(AnnotationRetention.RUNTIME)
 annotation class ViewModelKey(val value: KClass<out ViewModel>)
 
+/** A [MapKey] annotation for binding assisted ViewModel factories in a multibinding map. */
 @MapKey
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
-annotation class ViewModelAssistedFactoryKey(val value: KClass<out ViewModel>)
+annotation class AssistedFactoryKey(val value: KClass<out ViewModelAssistedFactory>)
 
-interface ViewModelAssistedFactory {
-    fun create(extras: CreationExtras): ViewModel
-}
+/**
+ * Empty interface - only used as a key so we can bind ViewModel @AssistedFactory-annotated
+ * implementations into a map. See [assistedMetroViewModel] and
+ * [ViewModelGraph.assistedFactoryProviders].
+ */
+interface ViewModelAssistedFactory

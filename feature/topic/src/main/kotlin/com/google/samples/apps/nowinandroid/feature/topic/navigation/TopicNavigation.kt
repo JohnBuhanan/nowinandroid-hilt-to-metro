@@ -24,10 +24,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
-import com.google.samples.nowinandroid.core.metro.viewmodel.metroViewModel
 import kotlinx.serialization.Serializable
 
-@Serializable data class TopicRoute(val id: String)
+@Serializable
+data class TopicRoute(val id: String)
 
 fun NavController.navigateToTopic(topicId: String, navOptions: NavOptionsBuilder.() -> Unit = {}) {
     navigate(route = TopicRoute(topicId)) {

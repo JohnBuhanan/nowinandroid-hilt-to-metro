@@ -18,7 +18,6 @@ package com.google.samples.apps.nowinandroid.feature.topic
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.CreationExtras
 import com.google.samples.apps.nowinandroid.core.data.repository.NewsResourceQuery
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.UserDataRepository
@@ -28,8 +27,8 @@ import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.model.data.UserNewsResource
 import com.google.samples.apps.nowinandroid.core.result.Result
 import com.google.samples.apps.nowinandroid.core.result.asResult
+import com.google.samples.nowinandroid.core.metro.viewmodel.AssistedFactoryKey
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelAssistedFactory
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelAssistedFactoryKey
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -93,32 +92,16 @@ class TopicViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            topicId: String,
-        ): TopicViewModel
-    }
-
-    companion object {
-        /** Custom [CreationExtras.Key] for passing user ID to the ViewModel factory. */
-        val TopicIdKey = object : CreationExtras.Key<String> {}
+        fun create(topicId: String): TopicViewModel
     }
 }
 
-// Can't be inside the ViewModel due to this bug:
-// https://github.com/google/dagger/issues/4409
-@dev.zacsweers.metro.AssistedFactory
-@ViewModelAssistedFactoryKey(TopicViewModel::class)
-@ContributesIntoMap(ViewModelScope::class)
-fun interface TopicViewModelMetroFactory : ViewModelAssistedFactory {
-    override fun create(extras: CreationExtras): TopicViewModel {
-        // In a real app, you might extract SavedStateHandle or other extras here
-        // For this example, we use a custom key to pass the topic ID
-        val topicId = extras[TopicViewModel.TopicIdKey]!!
-        return create(topicId)
-    }
-
-    fun create(@dev.zacsweers.metro.Assisted topicId: String): TopicViewModel
-}
+//@dev.zacsweers.metro.AssistedFactory
+//@AssistedFactoryKey(Factory::class)
+//@ContributesIntoMap(ViewModelScope::class)
+//fun interface Factory : ViewModelAssistedFactory {
+//    fun create(@Assisted topicId: String): TopicViewModel
+//}
 
 private fun topicUiState(
     topicId: String,
