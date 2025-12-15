@@ -24,6 +24,10 @@ interface MetroViewModelMultibindings {
 
     @Multibinds(allowEmpty = true)
     val assistedFactoryProviders: Map<KClass<out ViewModel>, Provider<ViewModelAssistedFactory>>
+
+    @Multibinds(allowEmpty = true)
+    val manualAssistedFactoryProviders:
+        Map<KClass<out ManualViewModelAssistedFactory>, Provider<ManualViewModelAssistedFactory>>
 }
 
 @GraphExtension(ViewModelScope::class)

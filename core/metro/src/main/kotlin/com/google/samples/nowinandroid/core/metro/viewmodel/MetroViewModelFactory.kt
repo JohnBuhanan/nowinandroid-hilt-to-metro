@@ -23,6 +23,7 @@ import com.google.samples.nowinandroid.core.metro.application.AppGraph
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Provider
 import kotlin.reflect.KClass
 
 /**
@@ -44,6 +45,17 @@ class MetroViewModelFactory(val appGraph: AppGraph) : ViewModelProvider.Factory 
         }
 
         throw IllegalArgumentException("Unknown model class $modelClass")
+    }
+
+    fun <FactoryType : ManualViewModelAssistedFactory> createManuallyAssistedFactory(
+        factoryClass: KClass<FactoryType>,
+    ): Provider<FactoryType> {
+        val viewModelGraph = viewModelGraph(CreationExtras.Empty)
+        viewModelGraph.manualAssistedFactoryProviders[factoryClass]?.let { provider ->
+            @Suppress("UNCHECKED_CAST")
+            return provider as Provider<FactoryType>
+        }
+        error("No manual viewModel provider found for $factoryClass")
     }
 
     fun viewModelGraph(extras: CreationExtras): ViewModelGraph =

@@ -28,8 +28,8 @@ import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.model.data.UserNewsResource
 import com.google.samples.apps.nowinandroid.core.result.Result
 import com.google.samples.apps.nowinandroid.core.result.asResult
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelAssistedFactory
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelAssistedFactoryKey
+import com.google.samples.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactory
+import com.google.samples.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactoryKey
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -107,16 +107,9 @@ class TopicViewModel @AssistedInject constructor(
 // Can't be inside the ViewModel due to this bug:
 // https://github.com/google/dagger/issues/4409
 @dev.zacsweers.metro.AssistedFactory
-@ViewModelAssistedFactoryKey(TopicViewModel::class)
+@ManualViewModelAssistedFactoryKey(TopicViewModelMetroFactory::class)
 @ContributesIntoMap(ViewModelScope::class)
-fun interface TopicViewModelMetroFactory : ViewModelAssistedFactory {
-    override fun create(extras: CreationExtras): TopicViewModel {
-        // In a real app, you might extract SavedStateHandle or other extras here
-        // For this example, we use a custom key to pass the topic ID
-        val topicId = extras[TopicViewModel.TopicIdKey]!!
-        return create(topicId)
-    }
-
+fun interface TopicViewModelMetroFactory : ManualViewModelAssistedFactory {
     fun create(@dev.zacsweers.metro.Assisted topicId: String): TopicViewModel
 }
 

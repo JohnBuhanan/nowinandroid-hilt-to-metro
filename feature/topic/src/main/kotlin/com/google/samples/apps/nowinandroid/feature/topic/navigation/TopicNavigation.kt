@@ -16,7 +16,6 @@
 
 package com.google.samples.apps.nowinandroid.feature.topic.navigation
 
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptionsBuilder
@@ -24,10 +23,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
-import com.google.samples.nowinandroid.core.metro.viewmodel.metroViewModel
+import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModelMetroFactory
+import com.google.samples.nowinandroid.core.metro.viewmodel.assistedMetroViewModel
 import kotlinx.serialization.Serializable
 
-@Serializable data class TopicRoute(val id: String)
+@Serializable
+data class TopicRoute(val id: String)
 
 fun NavController.navigateToTopic(topicId: String, navOptions: NavOptionsBuilder.() -> Unit = {}) {
     navigate(route = TopicRoute(topicId)) {
@@ -46,10 +47,15 @@ fun NavGraphBuilder.topicScreen(
             showBackButton = showBackButton,
             onBackClick = onBackClick,
             onTopicClick = onTopicClick,
-            viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(key = id) { factory ->
-                factory.create(id)
+            // Metro version with Hilt-like syntax! 🎉
+            viewModel = assistedMetroViewModel<TopicViewModel, TopicViewModelMetroFactory> {
+                create(id)
             },
+
+            // Old Hilt version (for comparison):
+            // viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(key = id) { factory ->
+            //     factory.create(id)
+            // },
         )
-//        metroViewModel<>()
     }
 }
