@@ -64,14 +64,40 @@ class HiltConventionPlugin : Plugin<Project> {
 }
 
 private fun Project.configureAndroidSourceSets(useMetro: Boolean) {
-    val sourceDir = if (useMetro) "src/metro/kotlin" else "src/hilt/kotlin"
+    val kotlinSourceDir = if (useMetro) "src/metro/kotlin" else "src/hilt/kotlin"
 
-    extensions.findByType<LibraryExtension>()?.sourceSets {
-        getByName("main").java.srcDir(sourceDir)
+    extensions.findByType<LibraryExtension>()?.apply {
+        sourceSets {
+            getByName("main") {
+                java.srcDir(kotlinSourceDir)
+            }
+            if (useMetro) {
+                // Add metro as source set - its manifest will be merged
+                getByName("debug").apply {
+                    manifest.srcFile("src/metro/AndroidManifest.xml")
+                }
+                getByName("release").apply {
+                    manifest.srcFile("src/metro/AndroidManifest.xml")
+                }
+            }
+        }
     }
 
-    extensions.findByType<ApplicationExtension>()?.sourceSets {
-        getByName("main").java.srcDir(sourceDir)
+    extensions.findByType<ApplicationExtension>()?.apply {
+        sourceSets {
+            getByName("main") {
+                java.srcDir(kotlinSourceDir)
+            }
+            if (useMetro) {
+                // Add metro manifest to debug and release build types
+                getByName("debug").apply {
+                    manifest.srcFile("src/metro/AndroidManifest.xml")
+                }
+                getByName("release").apply {
+                    manifest.srcFile("src/metro/AndroidManifest.xml")
+                }
+            }
+        }
     }
 }
 
