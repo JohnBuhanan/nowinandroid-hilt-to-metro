@@ -48,7 +48,6 @@ import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
 import com.google.samples.nowinandroid.core.metro.activity.ActivityKey
 import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelGraphProvider
 import dagger.hilt.android.AndroidEntryPoint
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -87,10 +86,10 @@ class MainActivity : ComponentActivity() {
 
     // Conditionally injected only when useMetro=true
     @Inject
-    lateinit var viewModelGraphProvider: Optional<ViewModelGraphProvider>
+    lateinit var metroViewModelFactory: Optional<ViewModelProvider.Factory>
 
     override val defaultViewModelProviderFactory: ViewModelProvider.Factory
-        get() = viewModelGraphProvider.getOrDefault(super.defaultViewModelProviderFactory)
+        get() = metroViewModelFactory.getOrDefault(super.defaultViewModelProviderFactory)
 
     private val viewModel: MainActivityViewModel by viewModels()
 

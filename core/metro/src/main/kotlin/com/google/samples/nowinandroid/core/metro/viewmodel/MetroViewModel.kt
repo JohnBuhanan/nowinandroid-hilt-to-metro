@@ -1,65 +1,34 @@
+/*
+ * © 2025 Tinder LLC
+ */
+
+// Copyright (C) 2025 Zac Sweers
+// SPDX-License-Identifier: Apache-2.0
+package com.google.samples.nowinandroid.core.metro.viewmodel
+
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.HasDefaultViewModelProviderFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.viewmodel.CreationExtras
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.google.samples.nowinandroid.core.metro.viewmodel.LocalViewModelGraphProvider
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelAssistedFactory
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 
-/** Retrieves a Metro-injected ViewModel using the [LocalViewModelGraphProvider]. */
 @Composable
 inline fun <reified VM : ViewModel> metroViewModel(
-    owner: ViewModelStoreOwner = requireViewModelStoreOwner(),
+    viewModelStoreOwner: ViewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
     key: String? = null,
-): VM =
-    viewModel(viewModelStoreOwner = owner, key = key, factory = LocalViewModelGraphProvider.current)
-
-/**
- * Retrieves a Metro-injected assisted ViewModel using the [LocalViewModelGraphProvider].
- *
- * Note that there's no compile-time validation that [VM] and [VMAF] types match up to each other
- * (yet?).
- */
-@Composable
-inline fun <reified VM : ViewModel, reified VMAF : ViewModelAssistedFactory> assistedMetroViewModel(
-    owner: ViewModelStoreOwner = requireViewModelStoreOwner(),
-    key: String? = null,
-    crossinline buildViewModel: VMAF.() -> VM,
 ): VM {
-    val graphProvider = LocalViewModelGraphProvider.current
-    return viewModel(
-        viewModelStoreOwner = owner,
-        key = key,
-        factory =
-            object : ViewModelProvider.Factory {
-                override fun <T : ViewModel> create(
-                    modelClass: KClass<T>,
-                    extras: CreationExtras,
-                ): T {
-                    val nullableProvider =
-                        graphProvider
-                            .buildViewModelGraph(extras)
-                            .assistedFactoryProviders[VMAF::class]
-                            ?.invoke()
-                            ?.let(VMAF::class::cast)
-
-                    val factoryProvider =
-                        requireNotNull(nullableProvider) {
-                            "No factory found for class ${VMAF::class.qualifiedName}"
-                        }
-
-                    return modelClass.cast(factoryProvider.buildViewModel())
-                }
-            },
-    )
+    val factory = getMetroViewModelProviderFactory(viewModelStoreOwner)
+    val provider = ViewModelProvider(viewModelStoreOwner, factory)
+    return if (key != null) {
+        provider[key, VM::class.java]
+    } else {
+        provider[VM::class.java]
+    }
 }
 
-@Composable
-fun requireViewModelStoreOwner() =
-    checkNotNull(LocalViewModelStoreOwner.current) {
-        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-    }
+@Suppress("UNCHECKED_CAST")
+fun getMetroViewModelProviderFactory(viewModelStoreOwner: ViewModelStoreOwner): MetroViewModelFactory {
+    return (viewModelStoreOwner as HasDefaultViewModelProviderFactory)
+        .defaultViewModelProviderFactory as MetroViewModelFactory
+}
