@@ -58,11 +58,13 @@ import com.google.samples.apps.nowinandroid.feature.topic.TopicDetailPlaceholder
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
 import com.google.samples.apps.nowinandroid.feature.topic.navigation.TopicRoute
+import com.google.samples.nowinandroid.core.metro.viewmodel.injectViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlin.math.max
 
-@Serializable internal object TopicPlaceholderRoute
+@Serializable
+internal object TopicPlaceholderRoute
 
 fun NavGraphBuilder.interestsListDetailScreen() {
     composable<InterestsRoute> {
@@ -72,7 +74,7 @@ fun NavGraphBuilder.interestsListDetailScreen() {
 
 @Composable
 internal fun InterestsListDetailScreen(
-    viewModel: Interests2PaneViewModel = hiltViewModel(),
+    viewModel: Interests2PaneViewModel = injectViewModel(),
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfo(),
 ) {
     val selectedTopicId by viewModel.selectedTopicId.collectAsStateWithLifecycle()
@@ -149,7 +151,8 @@ internal fun InterestsListDetailScreen(
         listPane = {
             AnimatedPane {
                 Box(
-                    modifier = Modifier.clipToBounds()
+                    modifier = Modifier
+                        .clipToBounds()
                         .layout { measurable, constraints ->
                             val width = max(minPaneWidth.roundToPx(), constraints.maxWidth)
                             val placeable = measurable.measure(
@@ -176,7 +179,8 @@ internal fun InterestsListDetailScreen(
         detailPane = {
             AnimatedPane {
                 Box(
-                    modifier = Modifier.clipToBounds()
+                    modifier = Modifier
+                        .clipToBounds()
                         .layout { measurable, constraints ->
                             val width = max(minPaneWidth.roundToPx(), constraints.maxWidth)
                             val placeable = measurable.measure(
@@ -212,6 +216,7 @@ internal fun InterestsListDetailScreen(
                                     },
                                 )
                             }
+
                             is TopicPlaceholderRoute -> {
                                 TopicDetailPlaceholder()
                             }

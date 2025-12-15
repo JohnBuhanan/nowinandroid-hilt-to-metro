@@ -74,7 +74,7 @@ inline fun <
         } else {
             CreationExtras.Empty
         },
-    crossinline createViewModel: FactoryType.() -> VM,
+    noinline creationCallback: FactoryType.() -> VM,
 ): VM {
     val factory = getMetroViewModelFactory(viewModelStoreOwner)
     return viewModel(
@@ -89,13 +89,12 @@ inline fun <
                     val factoryClass = FactoryType::class
                     val provider =
                         factory.createManuallyAssistedFactory(factoryClass = factoryClass)
-                    return modelClass.cast(provider().createViewModel())
+                    return modelClass.cast(provider().creationCallback())
                 }
             },
         extras = extras,
     )
 }
-
 
 @Composable
 fun getViewModelStoreOwner(): ViewModelStoreOwner {
@@ -133,12 +132,8 @@ inline fun <reified VM : ViewModel> injectViewModel(
     }
 }
 
-/**
- * Inject assisted ViewModel composable that delegates to either [hiltViewModel] or
- * [metroViewModel] based on [MetroConfig.USE_METRO].
- */
 @Composable
-inline fun <reified VM : ViewModel> injectAssistedViewModel(
+inline fun <reified VM : ViewModel> injectViewModel(
     viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
     key: String? = null,
     extras: CreationExtras =
@@ -155,24 +150,26 @@ inline fun <reified VM : ViewModel> injectAssistedViewModel(
             extras = extras,
         )
     } else {
+        // Hilt doesn't expose extras parameter; it uses defaultViewModelCreationExtras automatically
         hiltViewModel(
             viewModelStoreOwner = viewModelStoreOwner,
             key = key,
-            extras = extras,
         )
     }
 }
 
 /**
- * Inject assisted ViewModel with manual factory composable that delegates to
- * [metroViewModel] when Metro is enabled.
- * Note: This version only works with Metro as Hilt doesn't support manual factories.
+ * Inject assisted ViewModel with manual factory composable that delegates to either
+ * [hiltViewModel] or [metroViewModel] based on [MetroConfig.USE_METRO].
+ *
+ * For Hilt: FactoryType should extend ViewModelProvider.Factory
+ * For Metro: FactoryType should extend ManualViewModelAssistedFactory
  */
 @Composable
 inline fun <
     reified VM : ViewModel,
-    reified FactoryType : ManualViewModelAssistedFactory,
-    > injectAssistedViewModel(
+    reified FactoryType,
+    > injectViewModel(
     viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
     key: String? = null,
     extras: CreationExtras =
@@ -181,15 +178,21 @@ inline fun <
         } else {
             CreationExtras.Empty
         },
-    crossinline createViewModel: FactoryType.() -> VM,
+    noinline creationCallback: FactoryType.() -> VM,
 ): VM {
-    require(MetroConfig.USE_METRO) {
-        "injectAssistedViewModel with manual factory is only supported with Metro"
+    return if (MetroConfig.USE_METRO) {
+        metroViewModel(
+            viewModelStoreOwner = viewModelStoreOwner,
+            key = key,
+            extras = extras,
+            creationCallback = creationCallback,
+        )
+    } else {
+        // Hilt version doesn't support extras parameter
+        hiltViewModel<VM, FactoryType>(
+            viewModelStoreOwner = viewModelStoreOwner,
+            key = key,
+            creationCallback = creationCallback,
+        )
     }
-    return metroViewModel(
-        viewModelStoreOwner = viewModelStoreOwner,
-        key = key,
-        extras = extras,
-        createViewModel = createViewModel,
-    )
 }
