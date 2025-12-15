@@ -38,6 +38,7 @@ android {
 
 dependencies {
     api(libs.metro.runtime)
+    api(libs.androidx.hilt.navigation.compose)
 
     implementation(libs.javax.inject)
     implementation(libs.androidx.activity.compose)

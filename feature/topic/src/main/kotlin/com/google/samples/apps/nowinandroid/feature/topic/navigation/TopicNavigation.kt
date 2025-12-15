@@ -24,7 +24,7 @@ import androidx.navigation.toRoute
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModelMetroFactory
-import com.google.samples.nowinandroid.core.metro.viewmodel.assistedMetroViewModel
+import com.google.samples.nowinandroid.core.metro.viewmodel.metroViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -48,7 +48,7 @@ fun NavGraphBuilder.topicScreen(
             onBackClick = onBackClick,
             onTopicClick = onTopicClick,
             // Metro version with Hilt-like syntax! 🎉
-            viewModel = assistedMetroViewModel<TopicViewModel, TopicViewModelMetroFactory> {
+            viewModel = metroViewModel<TopicViewModel, TopicViewModelMetroFactory> {
                 create(id)
             },
 

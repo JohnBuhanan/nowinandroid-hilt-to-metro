@@ -8,12 +8,14 @@ package com.google.samples.nowinandroid.core.metro.viewmodel
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.HasDefaultViewModelProviderFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.samples.nowinandroid.core.metro.MetroConfig
 import kotlin.reflect.KClass
 import kotlin.reflect.cast
 
@@ -42,7 +44,7 @@ inline fun <reified VM : ViewModel> metroViewModel(
     )
 
 @Composable
-inline fun <reified VM : ViewModel> assistedMetroViewModel(
+inline fun <reified VM : ViewModel> metroViewModel(
     viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
     key: String? = null,
     extras: CreationExtras =
@@ -63,7 +65,7 @@ inline fun <reified VM : ViewModel> assistedMetroViewModel(
 inline fun <
     reified VM : ViewModel,
     reified FactoryType : ManualViewModelAssistedFactory,
-    > assistedMetroViewModel(
+    > metroViewModel(
     viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
     key: String? = null,
     extras: CreationExtras =
@@ -80,9 +82,13 @@ inline fun <
         key = key,
         factory =
             object : ViewModelProvider.Factory {
-                override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T {
+                override fun <T : ViewModel> create(
+                    modelClass: KClass<T>,
+                    extras: CreationExtras,
+                ): T {
                     val factoryClass = FactoryType::class
-                    val provider = factory.createManuallyAssistedFactory(factoryClass = factoryClass)
+                    val provider =
+                        factory.createManuallyAssistedFactory(factoryClass = factoryClass)
                     return modelClass.cast(provider().createViewModel())
                 }
             },
@@ -90,36 +96,6 @@ inline fun <
     )
 }
 
-//@Composable
-//inline fun <reified VM : ViewModel, reified VMAF : ViewModelAssistedFactory> assistedMetroViewModel(
-//    viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
-//    key: String? = null,
-//    crossinline factoryProducer: (VMAF) -> VM,
-//): VM {
-//    val metroFactory = getMetroViewModelFactory(viewModelStoreOwner)
-//
-//    // Create a custom ViewModelProvider.Factory that wraps the Metro factory lookup
-//    val customFactory = object : ViewModelProvider.Factory {
-//        @Suppress("UNCHECKED_CAST")
-//        override fun <T : ViewModel> create(
-//            modelClass: Class<T>,
-//            extras: CreationExtras,
-//        ): T {
-//            // Use the actual CreationExtras passed by the system (includes SavedStateHandle, etc.)
-//            val viewModelGraph = metroFactory.viewModelGraph(extras)
-//            val factoryProvider = viewModelGraph.assistedFactoryProviders[VM::class]
-//                ?: throw IllegalArgumentException("No factory found for ${VM::class}")
-//            val factory = factoryProvider() as VMAF
-//            return factoryProducer(factory) as T
-//        }
-//    }
-//
-//    return if (key != null) {
-//        ViewModelProvider(viewModelStoreOwner, customFactory)[key, VM::class.java]
-//    } else {
-//        ViewModelProvider(viewModelStoreOwner, customFactory)[VM::class.java]
-//    }
-//}
 
 @Composable
 fun getViewModelStoreOwner(): ViewModelStoreOwner {
@@ -137,4 +113,83 @@ fun getViewModelProvider(viewModelStoreOwner: ViewModelStoreOwner): ViewModelPro
 fun getMetroViewModelFactory(viewModelStoreOwner: ViewModelStoreOwner): MetroViewModelFactory {
     return (viewModelStoreOwner as HasDefaultViewModelProviderFactory)
         .defaultViewModelProviderFactory as MetroViewModelFactory
+}
+
+// Wrapper functions that delegate to either Hilt or Metro based on MetroConfig
+
+/**
+ * Inject ViewModel composable that delegates to either [hiltViewModel] or [metroViewModel]
+ * based on [MetroConfig.USE_METRO].
+ */
+@Composable
+inline fun <reified VM : ViewModel> injectViewModel(
+    viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
+    key: String? = null,
+): VM {
+    return if (MetroConfig.USE_METRO) {
+        metroViewModel(viewModelStoreOwner = viewModelStoreOwner, key = key)
+    } else {
+        hiltViewModel(viewModelStoreOwner = viewModelStoreOwner, key = key)
+    }
+}
+
+/**
+ * Inject assisted ViewModel composable that delegates to either [hiltViewModel] or
+ * [metroViewModel] based on [MetroConfig.USE_METRO].
+ */
+@Composable
+inline fun <reified VM : ViewModel> injectAssistedViewModel(
+    viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
+    key: String? = null,
+    extras: CreationExtras =
+        if (viewModelStoreOwner is HasDefaultViewModelProviderFactory) {
+            viewModelStoreOwner.defaultViewModelCreationExtras
+        } else {
+            CreationExtras.Empty
+        },
+): VM {
+    return if (MetroConfig.USE_METRO) {
+        metroViewModel(
+            viewModelStoreOwner = viewModelStoreOwner,
+            key = key,
+            extras = extras,
+        )
+    } else {
+        hiltViewModel(
+            viewModelStoreOwner = viewModelStoreOwner,
+            key = key,
+            extras = extras,
+        )
+    }
+}
+
+/**
+ * Inject assisted ViewModel with manual factory composable that delegates to
+ * [metroViewModel] when Metro is enabled.
+ * Note: This version only works with Metro as Hilt doesn't support manual factories.
+ */
+@Composable
+inline fun <
+    reified VM : ViewModel,
+    reified FactoryType : ManualViewModelAssistedFactory,
+    > injectAssistedViewModel(
+    viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
+    key: String? = null,
+    extras: CreationExtras =
+        if (viewModelStoreOwner is HasDefaultViewModelProviderFactory) {
+            viewModelStoreOwner.defaultViewModelCreationExtras
+        } else {
+            CreationExtras.Empty
+        },
+    crossinline createViewModel: FactoryType.() -> VM,
+): VM {
+    require(MetroConfig.USE_METRO) {
+        "injectAssistedViewModel with manual factory is only supported with Metro"
+    }
+    return metroViewModel(
+        viewModelStoreOwner = viewModelStoreOwner,
+        key = key,
+        extras = extras,
+        createViewModel = createViewModel,
+    )
 }
