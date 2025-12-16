@@ -18,7 +18,7 @@ package com.google.samples.nowinandroid.core.metro.activity
 
 import android.app.Activity
 
-class CurrentActivity {
+class CurrentActivityProvider {
     private lateinit var _instance: Activity
 
     val instance: Activity by lazy { _instance }

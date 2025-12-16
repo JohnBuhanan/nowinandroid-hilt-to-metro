@@ -16,4 +16,4 @@
 
 package com.google.samples.nowinandroid.core.metro.activity
 
-public abstract class ActivityRetainedScope private constructor()
+abstract class ActivityRetainedScope private constructor()

@@ -22,7 +22,7 @@ import android.view.Window
 import androidx.lifecycle.ViewModelProvider
 import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.JankStats.OnFrameListener
-import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
+import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
 import dagger.BindsOptionalOf
 import dagger.Module
 import dagger.Provides
@@ -30,9 +30,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ActivityComponent
 import dev.zacsweers.metro.ContributesTo
 
+// Change to ActivityScope once we get ActivityComponent working.
 @Module
 @InstallIn(ActivityComponent::class)
-@ContributesTo(ActivityScope::class)
+@ContributesTo(ActivityRetainedScope::class)
 interface JankStatsModule {
     @BindsOptionalOf
     fun bindOptionalFoo(): ViewModelProvider.Factory

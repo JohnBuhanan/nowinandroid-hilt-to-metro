@@ -17,20 +17,26 @@
 package com.google.samples.nowinandroid.core.metro.activity
 
 import android.app.Activity
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.Provider
 import dev.zacsweers.metro.Provides
 import kotlin.reflect.KClass
 
-@GraphExtension(ActivityScope::class)
-interface ActivityGraph {
+@GraphExtension(scope = ActivityRetainedScope::class)
+interface ActivityRetainedGraph {
     val activityProviders: Map<KClass<out Activity>, Provider<Activity>>
 
     @Provides
-    fun provideActivity(currentActivity: CurrentActivity): Activity = currentActivity.instance
+    fun provideActivity(currentActivityProvider: CurrentActivityProvider): Activity =
+        currentActivityProvider.instance
 
+    @ContributesTo(AppScope::class)
     @GraphExtension.Factory
     fun interface Factory {
-        fun createActivityGraph(@Provides currentActivity: CurrentActivity): ActivityGraph
+        fun create(
+            @Provides currentActivityProvider: CurrentActivityProvider,
+        ): ActivityRetainedGraph
     }
 }

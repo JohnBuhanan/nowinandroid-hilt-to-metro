@@ -47,7 +47,7 @@ import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
 import com.google.samples.nowinandroid.core.metro.activity.ActivityKey
-import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
+import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
 import dagger.hilt.android.AndroidEntryPoint
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -60,7 +60,7 @@ import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrDefault
 
-@ContributesIntoMap(ActivityScope::class, binding<Activity>())
+@ContributesIntoMap(ActivityRetainedScope::class, binding<Activity>())
 @ActivityKey(MainActivity::class)
 @dev.zacsweers.metro.Inject
 @AndroidEntryPoint
