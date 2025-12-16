@@ -7,6 +7,7 @@ package com.google.samples.apps.nowinandroid.di
 import android.app.Application
 import android.content.Context
 import com.google.samples.apps.nowinandroid.NiaApplication
+import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.application.AppGraph
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.AppScope

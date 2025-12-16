@@ -14,15 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.nowinandroid.core.metro.activity
 
 import android.app.Activity
-import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
-import dev.zacsweers.metro.SingleIn
-import javax.inject.Inject
 
-@SingleIn(ActivityScope::class)
-class CurrentActivity @Inject constructor() {
+class CurrentActivity {
     private lateinit var _instance: Activity
 
     val instance: Activity by lazy { _instance }

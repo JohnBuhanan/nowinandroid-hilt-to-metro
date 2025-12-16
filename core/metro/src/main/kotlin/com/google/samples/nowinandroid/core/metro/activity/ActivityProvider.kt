@@ -1,4 +1,4 @@
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.nowinandroid.core.metro.activity
 
 import android.app.Activity
 import dagger.Module
@@ -12,8 +12,6 @@ import dagger.hilt.migration.DisableInstallInCheck
 @Module
 @DisableInstallInCheck
 interface ActivityProvider {
-    val currentActivity: CurrentActivity
-
     companion object {
         @Provides
         fun provideActivity(currentActivity: CurrentActivity): Activity =

@@ -26,8 +26,7 @@ import android.content.Intent
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
 import com.google.samples.apps.nowinandroid.NiaApplication
-import dev.zacsweers.metro.Provider
-import kotlin.reflect.KClass
+import com.google.samples.nowinandroid.core.metro.activity.CurrentActivity
 
 /**
  * AppComponentFactory that creates a new ActivityGraph for each activity instance.
@@ -42,13 +41,14 @@ class MetroAppComponentFactory : AppComponentFactory() {
         className: String,
         intent: Intent?,
     ): Activity {
-        val activityGraph = appGraphProvider().createActivityGraph()
+        val currentActivity = CurrentActivity()
+        val activityGraph = appGraphProvider().createActivityGraph(currentActivity)
         val clazz = Class.forName(className, false, cl).asSubclass(Activity::class.java)
         val provider = activityGraph.activityProviders[clazz.kotlin]
             ?: return super.instantiateActivityCompat(cl, className, intent)
 
         val activity = provider()
-        activityGraph.currentActivity.setInstance(activity)
+        currentActivity.setInstance(activity)
 
         return activity
     }
