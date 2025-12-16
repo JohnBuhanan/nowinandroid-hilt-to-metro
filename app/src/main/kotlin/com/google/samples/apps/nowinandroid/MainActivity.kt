@@ -60,9 +60,6 @@ import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrDefault
 
-@ContributesIntoMap(ActivityRetainedScope::class, binding<Activity>())
-@ActivityKey(MainActivity::class)
-@dev.zacsweers.metro.Inject
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 

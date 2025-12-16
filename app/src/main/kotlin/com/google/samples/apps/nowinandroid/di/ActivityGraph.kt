@@ -14,16 +14,31 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.di
 
+import com.google.samples.apps.nowinandroid.MainActivity
+import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
+import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
+import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.Provides
 
 @GraphExtension(scope = ActivityScope::class)
 interface ActivityGraph {
+    /**
+     * Inject dependencies into MainActivity.
+     * This will be automatically called by MetroAppComponentFactory in onCreate().
+     */
+    fun inject(activity: MainActivity)
+
+    @Provides
+    fun provideActivity(currentActivityProvider: CurrentActivityProvider): android.app.Activity =
+        currentActivityProvider.instance
+
     @ContributesTo(ActivityRetainedScope::class)
     @GraphExtension.Factory
     fun interface Factory {
-        fun create(): ActivityGraph
+        fun create(@Provides currentActivityProvider: CurrentActivityProvider): ActivityGraph
     }
 }

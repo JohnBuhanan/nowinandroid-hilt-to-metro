@@ -19,8 +19,8 @@ package com.google.samples.nowinandroid.core.metro.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.google.samples.nowinandroid.core.metro.application.AppGraph
-import dev.zacsweers.metro.AppScope
+import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
+import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.Provider
@@ -30,9 +30,10 @@ import kotlin.reflect.KClass
  * A [androidx.lifecycle.ViewModelProvider.Factory] that uses an injected map of [kotlin.reflect.KClass] to [Provider] of [androidx.lifecycle.ViewModel]
  * to create ViewModels.
  */
-@ContributesBinding(AppScope::class)
+@ContributesBinding(ActivityRetainedScope::class)
 @Inject
-class MetroViewModelFactory(val appGraph: AppGraph) : ViewModelProvider.Factory {
+class MetroViewModelFactory(val activityRetainedGraph: ActivityRetainedGraph) :
+    ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T {
         val viewModelGraph = viewModelGraph(extras)
 
@@ -59,5 +60,6 @@ class MetroViewModelFactory(val appGraph: AppGraph) : ViewModelProvider.Factory 
     }
 
     fun viewModelGraph(extras: CreationExtras): ViewModelGraph =
-        appGraph.createViewModelGraph(extras)
+        (activityRetainedGraph as ViewModelGraph.Factory).create(extras)
+//        activityRetainedGraph.asContribution<ViewModelGraph.Factory>().create(extras)
 }
