@@ -17,11 +17,12 @@
 package com.google.samples.nowinandroid.core.metro.application
 
 import androidx.work.Configuration
+import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelGraph
 import com.google.samples.nowinandroid.core.metro.worker.MetroWorkerFactory
 import dev.zacsweers.metro.Provides
 
-interface AppGraph : ViewModelGraph.Factory {
+interface AppGraph : ViewModelGraph.Factory, ActivityGraph.Factory {
     @Provides
     fun provideConfiguration(workerFactory: MetroWorkerFactory): Configuration {
         return Configuration.Builder()
