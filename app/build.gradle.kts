@@ -36,7 +36,7 @@ android {
 
         // Custom test runner to set up Hilt dependency graph
         testInstrumentationRunner =
-            "androidx.test.runner.AndroidJUnitRunner"
+            "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
     }
 
     buildTypes {

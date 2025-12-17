@@ -19,23 +19,17 @@ package com.google.samples.apps.nowinandroid.core.testing
 import android.app.Application
 import android.content.Context
 import androidx.test.runner.AndroidJUnitRunner
+import com.google.samples.nowinandroid.core.metro.MetroConfig
+import dagger.hilt.android.testing.HiltTestApplication
 
-/**
- * A custom runner to set up the instrumented application class for tests.
- *
- * This runner acts like AppComponentFactory for tests - it intercepts Application
- * creation and replaces it with a test-specific Application:
- * - Uses NiaTestApplication (from app metro source set) which initializes Metro test graph
- * - Falls back to [dagger.hilt.android.testing.HiltTestApplication] for Hilt-only tests
- */
-//class NiaTestRunner : AndroidJUnitRunner() {
-//    override fun newApplication(cl: ClassLoader, name: String, context: Context): Application {
-//        // For Metro tests: use NiaTestApplication from app module's metro source set
-//        // Using fully qualified string to avoid cross-module dependency issues
-//        return super.newApplication(
-//            cl,
-//            "com.google.samples.apps.nowinandroid.di.NiaTestApplication",
-//            context
-//        )
-//    }
-//}
+class NiaTestRunner : AndroidJUnitRunner() {
+    override fun newApplication(cl: ClassLoader, name: String, context: Context): Application {
+        val testApplicationClass = if (MetroConfig.USE_METRO) {
+            NiaTestApplication::class.java.name
+        } else {
+            HiltTestApplication::class.java.name
+        }
+
+        return super.newApplication(cl, testApplicationClass, context)
+    }
+}

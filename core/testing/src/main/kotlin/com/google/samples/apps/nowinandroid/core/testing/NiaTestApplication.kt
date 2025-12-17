@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid
+package com.google.samples.apps.nowinandroid.core.testing
 
 import android.app.Application
 import com.google.samples.nowinandroid.core.metro.application.AppGraph
@@ -22,16 +22,10 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ClassKey
 import dev.zacsweers.metro.ContributesTo
-import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.IntoMap
 import dev.zacsweers.metro.MembersInjector
+import javax.inject.Inject
 
-/**
- * Test Application for instrumented tests.
- *
- * Since test runner's newApplication() bypasses MetroAppComponentFactory,
- * this application initializes its own graph in onCreate().
- */
 @ContributesTo(AppScope::class)
 interface NiaTestApplicationModule {
     @Binds
