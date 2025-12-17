@@ -46,4 +46,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.android)
+    implementation(libs.kotlin.reflect)
 }

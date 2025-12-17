@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-@HiltViewModel(assistedFactory = TopicViewModel.Factory::class)
+@HiltViewModel(assistedFactory = Factory::class)
 class TopicViewModel @AssistedInject constructor(
     private val userDataRepository: UserDataRepository,
     topicsRepository: TopicsRepository,
@@ -91,13 +91,6 @@ class TopicViewModel @AssistedInject constructor(
         }
     }
 
-    @AssistedFactory
-    interface Factory {
-        fun create(
-            topicId: String,
-        ): TopicViewModel
-    }
-
     companion object {
         /** Custom [CreationExtras.Key] for passing user ID to the ViewModel factory. */
         val TopicIdKey = object : CreationExtras.Key<String> {}
@@ -106,12 +99,6 @@ class TopicViewModel @AssistedInject constructor(
 
 // Can't be inside the ViewModel due to this bug:
 // https://github.com/google/dagger/issues/4409
-@dev.zacsweers.metro.AssistedFactory
-@ManualViewModelAssistedFactoryKey(TopicViewModelMetroFactory::class)
-@ContributesIntoMap(ViewModelScope::class)
-fun interface TopicViewModelMetroFactory : ManualViewModelAssistedFactory {
-    fun create(@dev.zacsweers.metro.Assisted topicId: String): TopicViewModel
-}
 
 private fun topicUiState(
     topicId: String,

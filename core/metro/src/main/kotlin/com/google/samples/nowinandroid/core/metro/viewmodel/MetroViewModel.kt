@@ -77,6 +77,8 @@ inline fun <
     noinline creationCallback: FactoryType.() -> VM,
 ): VM {
     val factory = getMetroViewModelFactory(viewModelStoreOwner)
+    // Capture the reified type before creating the anonymous object
+    val factoryClass = FactoryType::class
     return viewModel(
         viewModelStoreOwner = viewModelStoreOwner,
         key = key,
@@ -86,7 +88,6 @@ inline fun <
                     modelClass: KClass<T>,
                     extras: CreationExtras,
                 ): T {
-                    val factoryClass = FactoryType::class
                     val provider =
                         factory.createManuallyAssistedFactory(factoryClass = factoryClass)
                     return modelClass.cast(provider().creationCallback())
@@ -168,7 +169,7 @@ inline fun <reified VM : ViewModel> injectViewModel(
 @Composable
 inline fun <
     reified VM : ViewModel,
-    reified FactoryType,
+    reified FactoryType : ManualViewModelAssistedFactory,
     > injectViewModel(
     viewModelStoreOwner: ViewModelStoreOwner = getViewModelStoreOwner(),
     key: String? = null,

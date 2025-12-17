@@ -48,7 +48,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -57,6 +56,7 @@ import com.google.samples.apps.nowinandroid.feature.interests.navigation.Interes
 import com.google.samples.apps.nowinandroid.feature.topic.TopicDetailPlaceholder
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
+import com.google.samples.apps.nowinandroid.feature.topic.Factory
 import com.google.samples.apps.nowinandroid.feature.topic.navigation.TopicRoute
 import com.google.samples.nowinandroid.core.metro.viewmodel.injectViewModel
 import kotlinx.coroutines.launch
@@ -209,10 +209,15 @@ internal fun InterestsListDetailScreen(
                                         }
                                     },
                                     onTopicClick = ::onTopicClickShowDetailPane,
-                                    viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(
+//                                    viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(
+//                                        key = route.id,
+//                                    ) { factory ->
+//                                        factory.create(route.id)
+//                                    },
+                                    viewModel = injectViewModel<TopicViewModel, Factory>(
                                         key = route.id,
-                                    ) { factory ->
-                                        factory.create(route.id)
+                                    ) {
+                                        create(route.id)
                                     },
                                 )
                             }
