@@ -33,7 +33,6 @@ import dev.zacsweers.metro.Inject
  * [Application] class for NiA
  */
 @HiltAndroidApp
-@Inject
 class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider {
     @Inject
     lateinit var imageLoader: Lazy<ImageLoader>
