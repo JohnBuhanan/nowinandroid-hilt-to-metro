@@ -17,6 +17,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
-        android:appComponentFactory="com.google.samples.apps.nowinandroid.MetroAppComponentFactory"
+        android:appComponentFactory="com.google.samples.apps.nowinandroid.di.MetroAppComponentFactory"
         tools:replace="android:appComponentFactory" />
 </manifest>

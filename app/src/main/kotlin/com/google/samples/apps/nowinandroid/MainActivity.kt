@@ -47,6 +47,7 @@ import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
 import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
+import dagger.Lazy
 import dagger.hilt.android.AndroidEntryPoint
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ClassKey
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
      * Lazily inject [JankStats], which is used to track jank throughout the app.
      */
     @Inject
-    lateinit var lazyStats: dagger.Lazy<JankStats>
+    lateinit var lazyStats: Lazy<JankStats>
 
     @Inject
     lateinit var networkMonitor: NetworkMonitor

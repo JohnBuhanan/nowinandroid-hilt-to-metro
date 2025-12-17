@@ -18,7 +18,7 @@
  * © 2025 Tinder LLC
  */
 
-package com.google.samples.apps.nowinandroid
+package com.google.samples.apps.nowinandroid.di
 
 import android.app.Activity
 import android.app.Application
@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.util.Log
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
-import com.google.samples.apps.nowinandroid.di.NiaGraph
 
 import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
