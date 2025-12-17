@@ -39,12 +39,6 @@ import javax.inject.Inject
 class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider {
     val appGraph by lazy { createGraphFactory<NiaGraph.Factory>().create(this) }
 
-    init {
-        if (MetroConfig.USE_METRO) {
-            appGraph.inject(this)
-        }
-    }
-
     @Inject
     lateinit var imageLoader: Lazy<ImageLoader>
 
@@ -58,6 +52,11 @@ class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider
 
     override fun onCreate() {
         super.onCreate()
+
+        // Inject members after Application is fully constructed
+        if (MetroConfig.USE_METRO) {
+            appGraph.inject(this)
+        }
 
         setStrictModePolicy()
 

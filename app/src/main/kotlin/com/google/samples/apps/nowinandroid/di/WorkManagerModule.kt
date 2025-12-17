@@ -24,12 +24,15 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
 import java.util.Optional
 import javax.inject.Singleton
 import kotlin.jvm.optionals.getOrDefault
 
 @Module
 @InstallIn(SingletonComponent::class)
+@ContributesTo(AppScope::class)
 interface WorkManagerModule {
     @BindsOptionalOf
     fun bindOptionalWorkerFactory(): WorkerFactory

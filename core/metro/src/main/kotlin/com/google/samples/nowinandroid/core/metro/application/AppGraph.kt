@@ -16,15 +16,6 @@
 
 package com.google.samples.nowinandroid.core.metro.application
 
-import androidx.work.Configuration
-import com.google.samples.nowinandroid.core.metro.worker.MetroWorkerFactory
-import dev.zacsweers.metro.Provides
-
 interface AppGraph {
-    @Provides
-    fun provideConfiguration(workerFactory: MetroWorkerFactory): Configuration {
-        return Configuration.Builder()
-            .setWorkerFactory(workerFactory)
-            .build()
-    }
+
 }
