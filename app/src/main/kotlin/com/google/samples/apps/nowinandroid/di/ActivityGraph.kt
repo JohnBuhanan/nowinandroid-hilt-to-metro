@@ -16,24 +16,24 @@
 
 package com.google.samples.apps.nowinandroid.di
 
-import com.google.samples.apps.nowinandroid.MainActivity
+import android.app.Activity
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
 import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.MembersInjector
+import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Provides
+import kotlin.reflect.KClass
 
 @GraphExtension(scope = ActivityScope::class)
 interface ActivityGraph {
-    /**
-     * Inject dependencies into MainActivity.
-     * This will be automatically called by MetroAppComponentFactory in onCreate().
-     */
-    fun inject(activity: MainActivity)
+    @Multibinds
+    val activityMembersInjectors: Map<KClass<*>, MembersInjector<Activity>>
 
     @Provides
-    fun provideActivity(currentActivityProvider: CurrentActivityProvider): android.app.Activity =
+    fun provideActivity(currentActivityProvider: CurrentActivityProvider): Activity =
         currentActivityProvider.instance
 
     @ContributesTo(ActivityRetainedScope::class)

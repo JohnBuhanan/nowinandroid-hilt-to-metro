@@ -24,11 +24,13 @@ import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
 import com.google.samples.apps.nowinandroid.NiaApplication
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
+import dev.zacsweers.metro.MembersInjector
 import dev.zacsweers.metro.asContribution
 import java.util.WeakHashMap
 
@@ -93,7 +95,7 @@ class MetroAppComponentFactory : AppComponentFactory() {
                     val currentActivityProvider = CurrentActivityProvider()
                     currentActivityProvider.setInstance(activity)
                     val activityGraph =
-                        (activityRetainedGraph as com.google.samples.apps.nowinandroid.di.ActivityGraph.Factory)
+                        (activityRetainedGraph as ActivityGraph.Factory)
                             .create(currentActivityProvider)
 
                     activityGraphs[activity] = activityGraph
@@ -118,45 +120,38 @@ class MetroAppComponentFactory : AppComponentFactory() {
     }
 
     /**
-     * Automatically injects dependencies into an activity using reflection.
-     * Looks for an inject(ActivityType) method on the ActivityGraph and calls it.
-     * This mimics Hilt's @AndroidEntryPoint behavior.
+     * Automatically injects dependencies into an activity using Metro's MembersInjector.
+     * Looks up the MembersInjector for this activity type in the activityMembersInjectors map.
+     * This mimics Hilt's @AndroidEntryPoint behavior without using reflection.
      */
     private fun injectActivity(
         activityGraph: ActivityGraph,
         activity: Activity,
     ) {
         try {
-            // Find the inject method that takes this activity's exact type or supertype
-            val activityClass = activity::class.java
-            val injectMethod = activityGraph::class.java.methods.find { method ->
-                method.name == "inject" &&
-                    method.parameterCount == 1 &&
-                    method.parameterTypes[0].isAssignableFrom(activityClass)
-            }
+            // Look up the MembersInjector for this activity's type
+            val injector = activityGraph.activityMembersInjectors[activity::class]
 
-            if (injectMethod != null) {
-                android.util.Log.d(
+            if (injector != null) {
+                Log.d(
                     "MetroAppComponentFactory",
-                    "Found inject method for ${activity::class.simpleName}: $injectMethod",
+                    "Found MembersInjector for ${activity::class.simpleName}",
                 )
-                injectMethod.invoke(activityGraph, activity)
-                android.util.Log.d(
+                @Suppress("UNCHECKED_CAST")
+                (injector as MembersInjector<Activity>).injectMembers(activity)
+                Log.d(
                     "MetroAppComponentFactory",
                     "Successfully injected ${activity::class.simpleName}",
                 )
             } else {
-                android.util.Log.d(
+                Log.d(
                     "MetroAppComponentFactory",
-                    "No inject method found for ${activity::class.simpleName}. " +
-                        "Available methods: ${
-                            activityGraph::class.java.methods.filter { it.name == "inject" }
-                                .map { it.parameterTypes.contentToString() }
-                        }",
+                    "No MembersInjector found for ${activity::class.simpleName}. " +
+                        "Activity doesn't need injection or wasn't contributed to the map.",
                 )
             }
         } catch (e: Exception) {
-            android.util.Log.e(
+            Log.e(
                 "MetroAppComponentFactory",
                 "Failed to inject ${activity::class.simpleName}", e,
             )

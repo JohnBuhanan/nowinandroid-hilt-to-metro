@@ -46,11 +46,13 @@ import com.google.samples.apps.nowinandroid.core.ui.LocalTimeZone
 import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
-import com.google.samples.nowinandroid.core.metro.activity.ActivityKey
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
+import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
 import dagger.hilt.android.AndroidEntryPoint
-import dev.zacsweers.metro.ContributesIntoMap
-import dev.zacsweers.metro.binding
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.MembersInjector
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -59,6 +61,14 @@ import kotlinx.coroutines.launch
 import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrDefault
+
+@ContributesTo(ActivityScope::class)
+interface MainActivityModule {
+    @Binds
+    @IntoMap
+    @ClassKey(MainActivity::class)
+    fun bindsMainActivity(instance: MembersInjector<MainActivity>): MembersInjector<Activity>
+}
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
