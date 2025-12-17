@@ -23,22 +23,28 @@ import android.os.StrictMode.ThreadPolicy.Builder
 import androidx.work.Configuration
 import coil.ImageLoader
 import coil.ImageLoaderFactory
-import com.google.samples.apps.nowinandroid.di.NiaGraph
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
-import com.google.samples.nowinandroid.core.metro.MetroConfig
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
-import dev.zacsweers.metro.createGraphFactory
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.MembersInjector
+
+@ContributesTo(AppScope::class)
+interface NiaApplicationModule {
+    @Binds
+    fun bindsNiaApplication(instance: MembersInjector<NiaApplication>): MembersInjector<Application>
+}
 
 /**
  * [Application] class for NiA
  */
 @HiltAndroidApp
+@Inject
 class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider {
-    val appGraph by lazy { createGraphFactory<NiaGraph.Factory>().create(this) }
-
     @Inject
     lateinit var imageLoader: Lazy<ImageLoader>
 
@@ -52,11 +58,6 @@ class NiaApplication : Application(), ImageLoaderFactory, Configuration.Provider
 
     override fun onCreate() {
         super.onCreate()
-
-        // Inject members after Application is fully constructed
-        if (MetroConfig.USE_METRO) {
-            appGraph.inject(this)
-        }
 
         setStrictModePolicy()
 

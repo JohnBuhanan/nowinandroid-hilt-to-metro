@@ -27,11 +27,10 @@ import android.os.Bundle
 import android.util.Log
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
-import com.google.samples.apps.nowinandroid.NiaApplication
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
-import dev.zacsweers.metro.MembersInjector
 import dev.zacsweers.metro.asContribution
+import dev.zacsweers.metro.createGraphFactory
 import java.util.WeakHashMap
 
 /**
@@ -58,7 +57,7 @@ interface SimpleActivityLifecycleCallbacks : Application.ActivityLifecycleCallba
  */
 @Keep
 class MetroAppComponentFactory : AppComponentFactory() {
-    private lateinit var appGraphProvider: () -> NiaGraph
+    private lateinit var appGraph: NiaGraph
     private val activityRetainedGraphs = WeakHashMap<Activity, ActivityRetainedGraph>()
     private val activityGraphs = WeakHashMap<Activity, ActivityGraph>()
 
@@ -71,7 +70,6 @@ class MetroAppComponentFactory : AppComponentFactory() {
         val activity = super.instantiateActivityCompat(cl, className, intent)
 
         // Create ActivityRetainedGraph for this activity
-        val appGraph = appGraphProvider()
         val activityRetainedGraph = appGraph.asContribution<ActivityRetainedGraph.Factory>()
             .create()
 
@@ -82,7 +80,9 @@ class MetroAppComponentFactory : AppComponentFactory() {
 
     override fun instantiateApplicationCompat(cl: ClassLoader, className: String): Application {
         val app = super.instantiateApplicationCompat(cl, className)
-        appGraphProvider = { (app as NiaApplication).appGraph }
+        appGraph = createGraphFactory<NiaGraph.Factory>().create(app)
+
+        appGraph.applicationMembersInjectors.injectMembers(app)
 
         // Register global lifecycle callback to manage ActivityGraph lifecycle and member injection
         app.registerActivityLifecycleCallbacks(
@@ -138,7 +138,7 @@ class MetroAppComponentFactory : AppComponentFactory() {
                     "Found MembersInjector for ${activity::class.simpleName}",
                 )
                 @Suppress("UNCHECKED_CAST")
-                (injector as MembersInjector<Activity>).injectMembers(activity)
+                injector.injectMembers(activity)
                 Log.d(
                     "MetroAppComponentFactory",
                     "Successfully injected ${activity::class.simpleName}",
