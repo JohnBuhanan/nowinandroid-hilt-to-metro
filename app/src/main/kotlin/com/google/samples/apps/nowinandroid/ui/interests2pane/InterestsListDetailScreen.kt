@@ -53,10 +53,10 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.google.samples.apps.nowinandroid.feature.interests.InterestsRoute
 import com.google.samples.apps.nowinandroid.feature.interests.navigation.InterestsRoute
+import com.google.samples.apps.nowinandroid.feature.topic.Factory
 import com.google.samples.apps.nowinandroid.feature.topic.TopicDetailPlaceholder
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
-import com.google.samples.apps.nowinandroid.feature.topic.Factory
 import com.google.samples.apps.nowinandroid.feature.topic.navigation.TopicRoute
 import com.google.samples.nowinandroid.core.metro.viewmodel.injectViewModel
 import kotlinx.coroutines.launch
@@ -209,11 +209,6 @@ internal fun InterestsListDetailScreen(
                                         }
                                     },
                                     onTopicClick = ::onTopicClickShowDetailPane,
-//                                    viewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory>(
-//                                        key = route.id,
-//                                    ) { factory ->
-//                                        factory.create(route.id)
-//                                    },
                                     viewModel = injectViewModel<TopicViewModel, Factory>(
                                         key = route.id,
                                     ) {

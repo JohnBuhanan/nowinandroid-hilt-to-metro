@@ -22,7 +22,7 @@ plugins {
     alias(libs.plugins.nowinandroid.android.application.jacoco)
     alias(libs.plugins.nowinandroid.android.application.firebase)
     alias(libs.plugins.nowinandroid.hilt)
-    alias(libs.plugins.google.osslicenses)
+//    alias(libs.plugins.google.osslicenses)
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.kotlin.serialization)
@@ -36,7 +36,7 @@ android {
 
         // Custom test runner to set up Hilt dependency graph
         testInstrumentationRunner =
-            "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
+            "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -79,7 +79,6 @@ dependencies {
         add("ksp", libs.hilt.compiler)
         add("kspTest", libs.hilt.compiler)
     }
-
     implementation(projects.feature.interests)
     implementation(projects.feature.foryou)
     implementation(projects.feature.bookmarks)
@@ -93,6 +92,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
     implementation(projects.core.metro)
+    implementation(projects.core.metroTest)
     implementation(projects.core.model)
     implementation(projects.core.network)
     implementation(projects.core.notifications)

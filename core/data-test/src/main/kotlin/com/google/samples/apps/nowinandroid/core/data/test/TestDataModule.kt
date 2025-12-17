@@ -33,13 +33,16 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
 
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
     replaces = [DataModule::class],
 )
-internal interface TestDataModule {
+@ContributesTo(AppScope::class, replaces = [DataModule::class])
+interface TestDataModule {
     @Binds
     fun bindsTopicRepository(
         fakeTopicsRepository: FakeTopicsRepository,

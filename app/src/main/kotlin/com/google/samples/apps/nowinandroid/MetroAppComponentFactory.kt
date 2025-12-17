@@ -18,7 +18,7 @@
  * © 2025 Tinder LLC
  */
 
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.apps.nowinandroid
 
 import android.app.Activity
 import android.app.Application
@@ -27,6 +27,8 @@ import android.os.Bundle
 import android.util.Log
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
+import com.google.samples.apps.nowinandroid.di.NiaGraph
+
 import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
@@ -58,7 +60,7 @@ interface SimpleActivityLifecycleCallbacks : Application.ActivityLifecycleCallba
  */
 @Keep
 class MetroAppComponentFactory : AppComponentFactory() {
-    private lateinit var appGraph: AppGraph
+    lateinit var appGraph: AppGraph
     private val activityRetainedGraphs = WeakHashMap<Activity, ActivityRetainedGraph>()
     private val activityGraphs = WeakHashMap<Activity, ActivityGraph>()
 
@@ -83,7 +85,8 @@ class MetroAppComponentFactory : AppComponentFactory() {
 
         appGraph = (createGraph<NiaGraph>() as AppGraph.Factory).create(app)
 
-        appGraph.applicationMembersInjector[app::class]!!.injectMembers(app)
+        // Inject members into the Application
+        appGraph.applicationMembersInjector[app::class]?.injectMembers(app)
 
         // Register global lifecycle callback to manage ActivityGraph lifecycle and member injection
         app.registerActivityLifecycleCallbacks(

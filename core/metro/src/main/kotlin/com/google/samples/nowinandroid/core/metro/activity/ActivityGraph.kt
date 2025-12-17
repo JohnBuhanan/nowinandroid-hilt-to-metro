@@ -26,7 +26,7 @@ import kotlin.reflect.KClass
 
 @GraphExtension(scope = ActivityScope::class)
 interface ActivityGraph {
-    @Multibinds
+    @Multibinds(allowEmpty = true)
     val activityMembersInjectors: Map<KClass<*>, MembersInjector<Activity>>
 
     @Provides

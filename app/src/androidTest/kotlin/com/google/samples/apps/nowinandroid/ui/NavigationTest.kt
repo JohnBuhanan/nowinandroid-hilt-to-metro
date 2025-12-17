@@ -39,8 +39,15 @@ import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.rules.GrantPostNotificationsPermissionRule
-import dagger.hilt.android.testing.HiltAndroidRule
+import com.google.samples.nowinandroid.core.metro.application.MetroAppScope
+import com.google.samples.nowinandroid.core.metro.test.MetroTest
 import dagger.hilt.android.testing.HiltAndroidTest
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.MembersInjector
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -52,17 +59,25 @@ import com.google.samples.apps.nowinandroid.feature.foryou.R as FeatureForyouR
 import com.google.samples.apps.nowinandroid.feature.search.R as FeatureSearchR
 import com.google.samples.apps.nowinandroid.feature.settings.R as SettingsR
 
+@ContributesTo(MetroAppScope::class)
+interface NavigationTestModule {
+    @Binds
+    @IntoMap
+    @ClassKey(NavigationTest::class)
+    fun bindsNavigationTest(instance: MembersInjector<NavigationTest>): MembersInjector<MetroTest>
+}
+
 /**
  * Tests all the navigation flows that are handled by the navigation library.
  */
-@HiltAndroidTest
-class NavigationTest {
-
+//@HiltAndroidTest
+@dev.zacsweers.metro.Inject
+class NavigationTest : MetroTest {
     /**
-     * Manages the components' state and is used to perform injection on your test
+     * Handles injection for both Metro and Hilt builds.
      */
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val injectionRule = InjectionRule(this)
 
     /**
      * Grant [android.Manifest.permission.POST_NOTIFICATIONS] permission.
@@ -94,7 +109,9 @@ class NavigationTest {
     private val ok by composeTestRule.stringResource(SettingsR.string.feature_settings_dismiss_dialog_button_text)
 
     @Before
-    fun setup() = hiltRule.inject()
+    fun setup() {
+        injectionRule.inject()
+    }
 
     @Test
     fun firstScreen_isForYou() {

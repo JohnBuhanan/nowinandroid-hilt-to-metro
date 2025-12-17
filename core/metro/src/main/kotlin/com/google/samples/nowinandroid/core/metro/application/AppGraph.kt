@@ -18,6 +18,7 @@ package com.google.samples.nowinandroid.core.metro.application
 
 import android.app.Application
 import android.content.Context
+import com.google.samples.nowinandroid.core.metro.test.MetroTest
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
@@ -31,7 +32,10 @@ import kotlin.reflect.KClass
 @Singleton
 @GraphExtension(scope = AppScope::class)
 interface AppGraph {
-    @Multibinds
+    @Multibinds(allowEmpty = true)
+    val testMembersInjector: Map<KClass<*>, MembersInjector<MetroTest>>
+
+    @Multibinds(allowEmpty = true)
     val applicationMembersInjector: Map<KClass<*>, MembersInjector<Application>>
 
     @ContributesTo(MetroAppScope::class)
