@@ -39,7 +39,6 @@ import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.rules.GrantPostNotificationsPermissionRule
-import com.google.samples.nowinandroid.core.metro.application.MetroAppScope
 import com.google.samples.nowinandroid.core.metro.test.MetroTest
 import dagger.hilt.android.testing.HiltAndroidTest
 import dev.zacsweers.metro.AppScope
@@ -59,7 +58,7 @@ import com.google.samples.apps.nowinandroid.feature.foryou.R as FeatureForyouR
 import com.google.samples.apps.nowinandroid.feature.search.R as FeatureSearchR
 import com.google.samples.apps.nowinandroid.feature.settings.R as SettingsR
 
-@ContributesTo(MetroAppScope::class)
+@ContributesTo(AppScope::class)
 interface NavigationTestModule {
     @Binds
     @IntoMap
@@ -70,8 +69,7 @@ interface NavigationTestModule {
 /**
  * Tests all the navigation flows that are handled by the navigation library.
  */
-//@HiltAndroidTest
-@dev.zacsweers.metro.Inject
+@HiltAndroidTest
 class NavigationTest : MetroTest {
     /**
      * Handles injection for both Metro and Hilt builds.
