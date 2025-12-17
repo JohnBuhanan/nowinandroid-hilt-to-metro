@@ -190,7 +190,7 @@ inline fun <
         )
     } else {
         // Hilt version doesn't support extras parameter
-        hiltViewModel<VM, FactoryType>(
+        hiltViewModel(
             viewModelStoreOwner = viewModelStoreOwner,
             key = key,
             creationCallback = creationCallback,

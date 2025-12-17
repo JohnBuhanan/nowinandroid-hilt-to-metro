@@ -16,10 +16,11 @@
 
 package com.google.samples.apps.nowinandroid.feature.topic
 
+import com.google.samples.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactory
 import dagger.assisted.AssistedFactory
 
 @AssistedFactory
-interface Factory {
+interface Factory : ManualViewModelAssistedFactory {
     fun create(
         topicId: String,
     ): TopicViewModel

@@ -21,9 +21,9 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.google.samples.apps.nowinandroid.feature.topic.Factory
 import com.google.samples.apps.nowinandroid.feature.topic.TopicScreen
 import com.google.samples.apps.nowinandroid.feature.topic.TopicViewModel
-import com.google.samples.apps.nowinandroid.feature.topic.Factory
 import com.google.samples.nowinandroid.core.metro.viewmodel.injectViewModel
 import kotlinx.serialization.Serializable
 
