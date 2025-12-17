@@ -16,10 +16,19 @@
 
 package com.google.samples.apps.nowinandroid.di
 
+import android.app.Application
+import android.content.Context
 import com.google.samples.nowinandroid.core.metro.application.MetroAppScope
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 
 @DependencyGraph(scope = MetroAppScope::class)
 interface NiaGraph {
-//    fun inject(niaApplication: NiaApplication)
+    // Due to limitation with ApplicationContext annotation, we have this duplicate Provides below.
+    // If we simply used a different qualifier like @Named("ApplicationContext"),
+    // then this would not be required.
+    @ApplicationContext
+    @Provides
+    fun provideContext(@ApplicationContext application: Application): Context = application
 }
