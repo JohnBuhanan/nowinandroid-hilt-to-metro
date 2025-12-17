@@ -18,37 +18,23 @@ package com.google.samples.apps.nowinandroid.di
 
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import androidx.work.WorkerFactory
-import dagger.BindsOptionalOf
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesTo
-import java.util.Optional
 import javax.inject.Singleton
-import kotlin.jvm.optionals.getOrDefault
 
 @Module
 @InstallIn(SingletonComponent::class)
-@ContributesTo(AppScope::class)
 interface WorkManagerModule {
-    @BindsOptionalOf
-    fun bindOptionalWorkerFactory(): WorkerFactory
-
-    @BindsOptionalOf
-    fun bindOptionalHiltWorkerFactory(): HiltWorkerFactory
-
     companion object {
         @Provides
         @Singleton
         fun provideWorkManagerConfiguration(
-            workerFactory: Optional<WorkerFactory>,
-            hiltWorkerFactory: Optional<HiltWorkerFactory>,
+            hiltWorkerFactory: HiltWorkerFactory,
         ): Configuration {
             return Configuration.Builder()
-                .setWorkerFactory(hiltWorkerFactory.getOrDefault(workerFactory.get()))
+                .setWorkerFactory(hiltWorkerFactory)
                 .build()
         }
     }
