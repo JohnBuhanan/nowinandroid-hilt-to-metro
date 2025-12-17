@@ -27,7 +27,7 @@ import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
-import dev.zacsweers.metro.Inject
+import javax.inject.Inject
 
 /**
  * [Application] class for NiA
