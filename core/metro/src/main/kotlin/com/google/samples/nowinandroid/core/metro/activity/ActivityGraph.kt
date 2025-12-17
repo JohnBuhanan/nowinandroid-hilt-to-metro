@@ -14,12 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.nowinandroid.core.metro.activity
 
 import android.app.Activity
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
-import com.google.samples.nowinandroid.core.metro.activity.ActivityScope
-import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.MembersInjector
