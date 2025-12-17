@@ -30,8 +30,8 @@ import androidx.core.app.AppComponentFactory
 import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
-import dev.zacsweers.metro.asContribution
-import dev.zacsweers.metro.createGraphFactory
+import com.google.samples.nowinandroid.core.metro.application.AppGraph
+import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 
 /**
@@ -58,7 +58,7 @@ interface SimpleActivityLifecycleCallbacks : Application.ActivityLifecycleCallba
  */
 @Keep
 class MetroAppComponentFactory : AppComponentFactory() {
-    private lateinit var appGraph: NiaGraph
+    private lateinit var appGraph: AppGraph
     private val activityRetainedGraphs = WeakHashMap<Activity, ActivityRetainedGraph>()
     private val activityGraphs = WeakHashMap<Activity, ActivityGraph>()
 
@@ -71,8 +71,7 @@ class MetroAppComponentFactory : AppComponentFactory() {
         val activity = super.instantiateActivityCompat(cl, className, intent)
 
         // Create ActivityRetainedGraph for this activity
-        val activityRetainedGraph = appGraph.asContribution<ActivityRetainedGraph.Factory>()
-            .create()
+        val activityRetainedGraph = (appGraph as ActivityRetainedGraph.Factory).create()
 
         activityRetainedGraphs[activity] = activityRetainedGraph
 
@@ -81,9 +80,10 @@ class MetroAppComponentFactory : AppComponentFactory() {
 
     override fun instantiateApplicationCompat(cl: ClassLoader, className: String): Application {
         val app = super.instantiateApplicationCompat(cl, className)
-        appGraph = createGraphFactory<NiaGraph.Factory>().create(app)
 
-        appGraph.applicationMembersInjectors.injectMembers(app)
+        appGraph = (createGraph<NiaGraph>() as AppGraph.Factory).create(app)
+
+        appGraph.applicationMembersInjector[app::class]!!.injectMembers(app)
 
         // Register global lifecycle callback to manage ActivityGraph lifecycle and member injection
         app.registerActivityLifecycleCallbacks(

@@ -16,6 +16,31 @@
 
 package com.google.samples.nowinandroid.core.metro.application
 
-interface AppGraph {
+import android.app.Application
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.MembersInjector
+import dev.zacsweers.metro.Multibinds
+import dev.zacsweers.metro.Provides
+import javax.inject.Singleton
+import kotlin.reflect.KClass
 
+@Singleton
+@GraphExtension(scope = AppScope::class)
+interface AppGraph {
+    @Multibinds
+    val applicationMembersInjector: Map<KClass<*>, MembersInjector<Application>>
+
+    @ContributesTo(MetroAppScope::class)
+    @GraphExtension.Factory
+    fun interface Factory {
+        fun create(@ApplicationContext @Provides application: Application): AppGraph
+    }
+
+    @ApplicationContext
+    @Provides
+    fun provideContext(@ApplicationContext application: Application): Context = application
 }

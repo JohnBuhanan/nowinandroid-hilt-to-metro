@@ -27,17 +27,7 @@ import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Binds
-import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.MembersInjector
-
-@ContributesTo(AppScope::class)
-interface NiaApplicationModule {
-    @Binds
-    fun bindsNiaApplication(instance: MembersInjector<NiaApplication>): MembersInjector<Application>
-}
 
 /**
  * [Application] class for NiA
