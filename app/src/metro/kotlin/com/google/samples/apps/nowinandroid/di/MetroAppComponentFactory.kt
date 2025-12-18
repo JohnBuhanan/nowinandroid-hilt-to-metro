@@ -22,6 +22,7 @@ package com.google.samples.apps.nowinandroid.di
 
 import android.app.Activity
 import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -32,6 +33,10 @@ import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
 import com.google.samples.nowinandroid.core.metro.application.AppGraph
+import com.google.samples.nowinandroid.core.metro.application.MetroAppScope
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 
@@ -79,10 +84,20 @@ class MetroAppComponentFactory : AppComponentFactory() {
         return activity
     }
 
+    @DependencyGraph(scope = MetroAppScope::class)
+    interface MetroGraph {
+        // Due to limitation with ApplicationContext annotation, we have this duplicate Provides below.
+        // If we simply used a different qualifier like @Named("ApplicationContext"),
+        // then this would not be required.
+        @ApplicationContext
+        @Provides
+        fun provideContext(@ApplicationContext application: Application): Context = application
+    }
+
     override fun instantiateApplicationCompat(cl: ClassLoader, className: String): Application {
         val app = super.instantiateApplicationCompat(cl, className)
 
-        appGraph = (createGraph<NiaGraph>() as AppGraph.Factory).create(app)
+        appGraph = (createGraph<MetroGraph>() as AppGraph.Factory).create(app)
 
         // Inject members into the Application
         appGraph.applicationMembersInjector[app::class]?.injectMembers(app)

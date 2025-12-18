@@ -44,7 +44,7 @@ import org.junit.runners.model.Statement
  *
  * The rule automatically detects whether you're running a Metro or Hilt build
  * and uses the appropriate injection mechanism:
- * - Metro builds: Uses Metro's MembersInjector with NiaGraph
+ * - Metro builds: Uses Metro's MembersInjector with AppGraph
  * - Hilt builds: Delegates to HiltAndroidRule
  */
 class InjectionRule(private val testInstance: MetroTest) : TestRule {
