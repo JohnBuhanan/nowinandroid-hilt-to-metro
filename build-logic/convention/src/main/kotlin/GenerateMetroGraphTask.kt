@@ -25,10 +25,12 @@ import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.TypeSpec
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
 
 @CacheableTask
@@ -43,10 +45,14 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
+    @get:OutputFile
+    abstract val manifestFile: RegularFileProperty
+
     @TaskAction
     fun generate() {
         val packageNameValue = packageName.get()
         val outputDirValue = outputDir.get().asFile
+        val manifestFileValue = manifestFile.get().asFile
 
         // Clear previous output
         outputDirValue.deleteRecursively()
@@ -58,7 +64,11 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
         // Generate GeneratedMetroAppComponentFactory.kt
         generateFactoryClass(packageNameValue, outputDirValue)
 
+        // Generate AndroidManifest.xml with appComponentFactory
+        generateAndroidManifest(manifestFileValue)
+
         logger.lifecycle("Generated MetroGraph and GeneratedMetroAppComponentFactory in $outputDirValue")
+        logger.lifecycle("Generated AndroidManifest at ${manifestFileValue.absolutePath}")
     }
 
     private fun generateMetroGraphInterface(packageName: String, outputDir: java.io.File) {
@@ -174,5 +184,23 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
                 appGraphFactoryType,
             )
             .build()
+    }
+
+    private fun generateAndroidManifest(manifestFile: java.io.File) {
+        val factoryClass = appComponentFactoryClass.get()
+        
+        val manifestContent = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:tools="http://schemas.android.com/tools">
+                
+                <application
+                    android:appComponentFactory="$factoryClass"
+                    tools:replace="android:appComponentFactory" />
+            </manifest>
+        """.trimIndent()
+        
+        manifestFile.parentFile.mkdirs()
+        manifestFile.writeText(manifestContent)
     }
 }

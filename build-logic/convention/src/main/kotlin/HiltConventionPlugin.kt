@@ -32,7 +32,8 @@ import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 private const val METRO_PACKAGE_NAME = "com.google.samples.apps.nowinandroid.di"
-private const val METRO_APP_COMPONENT_FACTORY = "$METRO_PACKAGE_NAME.GeneratedMetroAppComponentFactory"
+private const val METRO_APP_COMPONENT_FACTORY =
+    "$METRO_PACKAGE_NAME.GeneratedMetroAppComponentFactory"
 private const val APP_COMPONENT_FACTORY_KEY = "appComponentFactory"
 
 class HiltConventionPlugin : Plugin<Project> {
@@ -96,38 +97,6 @@ private fun Project.metro() {
 
     // Generate MetroGraph before Metro compilation
     configureMetroGraphGeneration()
-
-    pluginManager.withPlugin("com.android.base") {
-        configureManifestPlaceholders()
-    }
-}
-
-private fun Project.configureManifestPlaceholders() {
-    // Configure both application and library modules with the same settings
-    listOf(
-        extensions.findByType<ApplicationExtension>(),
-        extensions.findByType<LibraryExtension>(),
-    ).forEach { extension ->
-        extension?.apply {
-            defaultConfig {
-                manifestPlaceholders[APP_COMPONENT_FACTORY_KEY] = METRO_APP_COMPONENT_FACTORY
-            }
-            testBuildType = "debug"
-        }
-    }
-
-    // Configure test variants for both application and library modules
-    listOf(
-        extensions.findByType<ApplicationAndroidComponentsExtension>(),
-        extensions.findByType<LibraryAndroidComponentsExtension>(),
-    ).forEach { componentsExtension ->
-        componentsExtension?.onVariants { variant ->
-            variant.androidTest?.manifestPlaceholders?.put(
-                APP_COMPONENT_FACTORY_KEY,
-                METRO_APP_COMPONENT_FACTORY,
-            )
-        }
-    }
 }
 
 private fun Project.configureMetroGraphGeneration() {
@@ -176,11 +145,34 @@ private fun Project.registerMetroGraphTask(
     packageName.set(METRO_PACKAGE_NAME)
     appComponentFactoryClass.set(METRO_APP_COMPONENT_FACTORY)
     outputDir.set(layout.buildDirectory.dir(outputPath))
+    manifestFile.set(layout.buildDirectory.file("$outputPath/manifest/AndroidManifest.xml"))
 }.also { taskProvider ->
     // Add generated sources to Kotlin source set
     extensions.findByType<KotlinProjectExtension>()?.apply {
         sourceSets.findByName(sourceSetName)?.apply {
             kotlin.srcDir(taskProvider.flatMap { it.outputDir })
+        }
+    }
+
+    // Add generated manifest using variant API (has highest priority per documentation)
+    listOf(
+        extensions.findByType<ApplicationAndroidComponentsExtension>(),
+        extensions.findByType<LibraryAndroidComponentsExtension>(),
+    ).forEach { componentsExtension ->
+        componentsExtension?.onVariants { variant ->
+            // Check if this variant uses the correct source set
+            val matchesSourceSet = when (sourceSetName) {
+                "main" -> !variant.name.contains("Test")
+                "androidTest" -> variant.name.contains("AndroidTest")
+                else -> false
+            }
+
+            if (matchesSourceSet) {
+                variant.sources.manifests.addGeneratedManifestFile(
+                    taskProvider,
+                    GenerateMetroGraphTask::manifestFile,
+                )
+            }
         }
     }
 }
