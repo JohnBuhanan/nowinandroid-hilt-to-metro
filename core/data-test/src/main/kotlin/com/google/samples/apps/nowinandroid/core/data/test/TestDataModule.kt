@@ -42,7 +42,7 @@ import dev.zacsweers.metro.ContributesTo
     replaces = [DataModule::class],
 )
 @ContributesTo(AppScope::class, replaces = [DataModule::class])
-interface TestDataModule {
+internal interface TestDataModule {
     @Binds
     fun bindsTopicRepository(
         fakeTopicsRepository: FakeTopicsRepository,

@@ -85,7 +85,6 @@ class InjectionRule(private val testInstance: MetroTest) : TestRule {
 
         fun inject() {
             val app = ApplicationProvider.getApplicationContext<NiaTestApplication>()
-            // Cast to NiaGraph to access testMembersInjector (which is populated in app module)
             val nia = app.appGraph
 
             nia.testMembersInjector[testInstance::class]!!.injectMembers(testInstance)
