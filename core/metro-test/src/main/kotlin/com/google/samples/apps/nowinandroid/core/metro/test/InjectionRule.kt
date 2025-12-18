@@ -82,7 +82,8 @@ class InjectionRule(private val testInstance: MetroTest) : TestRule {
         lateinit var testAppGraph: TestAppGraph
         fun inject() {
             if (!::testAppGraph.isInitialized) {
-                testAppGraph = (metroTestApplication.appGraph as TestAppGraph.Factory).create()
+                testAppGraph =
+                    (metroTestApplication.appGraph as TestAppGraph.Factory).createTestAppGraph()
             }
             testAppGraph.testMembersInjector[testInstance::class]!!.injectMembers(testInstance)
         }

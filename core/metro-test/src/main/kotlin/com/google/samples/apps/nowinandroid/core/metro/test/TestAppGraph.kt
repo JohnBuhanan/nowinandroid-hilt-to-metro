@@ -21,18 +21,19 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.MembersInjector
 import dev.zacsweers.metro.Multibinds
-import javax.inject.Singleton
 import kotlin.reflect.KClass
 
-@Singleton
 @GraphExtension(scope = TestAppScope::class)
 interface TestAppGraph {
+
     @Multibinds(allowEmpty = true)
     val testMembersInjector: Map<KClass<*>, MembersInjector<MetroTest>>
 
     @ContributesTo(AppScope::class)
     @GraphExtension.Factory
     fun interface Factory {
-        fun create(): TestAppGraph
+        // Must have different function signature from other graph factories.
+        // This used to be named "create" and it was colliding with ActivityRetainedGraph.Factory
+        fun createTestAppGraph(): TestAppGraph
     }
 }
