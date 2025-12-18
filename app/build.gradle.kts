@@ -36,7 +36,7 @@ android {
 
         // Custom test runner to set up Hilt dependency graph
         testInstrumentationRunner =
-            "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
+            "com.google.samples.apps.nowinandroid.core.metro.test.MetroTestRunner"
     }
 
     buildTypes {
@@ -92,7 +92,6 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
     implementation(projects.core.metro)
-    implementation(projects.core.metroTest)
     implementation(projects.core.model)
     implementation(projects.core.network)
     implementation(projects.core.notifications)
@@ -139,6 +138,7 @@ dependencies {
     testDemoImplementation(projects.core.testing)
 
     androidTestImplementation(projects.core.testing)
+    androidTestImplementation(projects.core.metroTest)
     androidTestImplementation(projects.core.dataTest)
     androidTestImplementation(projects.core.datastoreTest)
     androidTestImplementation(libs.androidx.test.espresso.core)

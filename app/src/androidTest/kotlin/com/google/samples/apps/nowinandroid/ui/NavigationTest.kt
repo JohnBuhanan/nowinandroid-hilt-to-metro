@@ -37,9 +37,10 @@ import com.google.samples.apps.nowinandroid.MainActivity
 import com.google.samples.apps.nowinandroid.R
 import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
-import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
+import com.google.samples.apps.nowinandroid.core.metro.application.MetroTest
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.rules.GrantPostNotificationsPermissionRule
+import com.google.samples.apps.nowinandroid.core.metro.test.InjectionRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds

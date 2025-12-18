@@ -14,13 +14,12 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.ui
+package com.google.samples.apps.nowinandroid.core.metro.test
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.google.samples.apps.nowinandroid.core.metro.MetroConfig
-import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
-import com.google.samples.apps.nowinandroid.core.testing.NiaTestApplication
+import com.google.samples.apps.nowinandroid.core.metro.application.MetroTest
 import dagger.hilt.android.testing.HiltAndroidRule
 import org.junit.rules.TestRule
 import org.junit.runner.Description

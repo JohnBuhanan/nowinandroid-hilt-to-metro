@@ -16,7 +16,7 @@
 
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
-    id("dev.zacsweers.metro")
+    alias(libs.plugins.nowinandroid.hilt)
 }
 
 android {
@@ -24,9 +24,8 @@ android {
 }
 
 dependencies {
-//    api(projects.core.metro)
-//
-//    api(libs.metro.runtime)
-//    implementation(libs.hilt.android.testing)
-//    implementation(libs.javax.inject)
+    api(projects.core.metro)
+
+    implementation(libs.hilt.android.testing)
+    implementation(libs.androidx.test.rules)
 }

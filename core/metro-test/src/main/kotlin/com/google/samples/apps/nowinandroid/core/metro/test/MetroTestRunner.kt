@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.core.testing
+package com.google.samples.apps.nowinandroid.core.metro.test
 
 import android.app.Application
 import android.content.Context
@@ -22,7 +22,7 @@ import androidx.test.runner.AndroidJUnitRunner
 import com.google.samples.apps.nowinandroid.core.metro.MetroConfig
 import dagger.hilt.android.testing.HiltTestApplication
 
-class NiaTestRunner : AndroidJUnitRunner() {
+class MetroTestRunner : AndroidJUnitRunner() {
     override fun newApplication(cl: ClassLoader, name: String, context: Context): Application {
         val testApplicationClass = if (MetroConfig.USE_METRO) {
             NiaTestApplication::class.java.name

@@ -18,7 +18,6 @@ package com.google.samples.apps.nowinandroid.core.metro.application
 
 import android.app.Application
 import android.content.Context
-import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo

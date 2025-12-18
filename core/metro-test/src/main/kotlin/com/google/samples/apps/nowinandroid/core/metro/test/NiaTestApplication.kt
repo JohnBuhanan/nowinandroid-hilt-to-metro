@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.core.testing
+package com.google.samples.apps.nowinandroid.core.metro.test
 
 import android.app.Application
 import com.google.samples.apps.nowinandroid.core.metro.application.AppGraph
