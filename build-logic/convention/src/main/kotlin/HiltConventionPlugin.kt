@@ -15,8 +15,9 @@
  */
 
 import com.android.build.api.dsl.ApplicationExtension
-import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.android.build.gradle.api.AndroidBasePlugin
 import com.google.samples.apps.nowinandroid.libs
 import dev.zacsweers.metro.gradle.MetroGradleSubplugin
@@ -107,6 +108,48 @@ private fun Project.metro() {
     configure<MetroPluginExtension> {
         interop {
             includeDagger()
+        }
+    }
+
+    pluginManager.withPlugin("com.android.base") {
+        // Configure for application modules
+        extensions.findByType<ApplicationExtension>()?.apply {
+            defaultConfig {
+                manifestPlaceholders["appComponentFactory"] =
+                    "com.google.samples.apps.nowinandroid.di.MetroAppComponentFactory"
+            }
+
+            testBuildType = "debug"
+        }
+
+        // Configure for library modules
+        extensions.findByType<LibraryExtension>()?.apply {
+            defaultConfig {
+                manifestPlaceholders["appComponentFactory"] =
+                    "com.google.samples.apps.nowinandroid.di.MetroAppComponentFactory"
+            }
+
+            testBuildType = "debug"
+        }
+
+        // Use androidComponents API for test variant configuration (Application)
+        extensions.findByType<ApplicationAndroidComponentsExtension>()?.apply {
+            onVariants { variant ->
+                variant.androidTest?.manifestPlaceholders?.put(
+                    "appComponentFactory",
+                    "com.google.samples.apps.nowinandroid.di.MetroAppComponentFactory",
+                )
+            }
+        }
+
+        // Use androidComponents API for test variant configuration (Library)
+        extensions.findByType<LibraryAndroidComponentsExtension>()?.apply {
+            onVariants { variant ->
+                variant.androidTest?.manifestPlaceholders?.put(
+                    "appComponentFactory",
+                    "com.google.samples.apps.nowinandroid.di.MetroAppComponentFactory",
+                )
+            }
         }
     }
 }
