@@ -23,18 +23,33 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
-import dagger.hilt.android.testing.HiltAndroidRule
+import com.google.samples.apps.nowinandroid.core.metro.test.InjectionRule
+import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
+import com.google.samples.apps.nowinandroid.core.metro.test.TestAppScope
 import dagger.hilt.android.testing.HiltAndroidTest
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.MembersInjector
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
 
+//@ContributesTo(TestAppScope::class)
+//interface NavigationTestModule {
+//    @Binds
+//    @IntoMap
+//    @ClassKey(SyncWorkerTest::class)
+//    fun bindsNavigationTest(instance: MembersInjector<SyncWorkerTest>): MembersInjector<MetroTest>
+//}
+
 @HiltAndroidTest
-class SyncWorkerTest {
+class SyncWorkerTest : MetroTest {
 
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val hiltRule = InjectionRule(this)
 
     private val context get() = InstrumentationRegistry.getInstrumentation().context
 

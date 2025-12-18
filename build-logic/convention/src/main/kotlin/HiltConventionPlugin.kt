@@ -62,6 +62,9 @@ class HiltConventionPlugin : Plugin<Project> {
                 // Configure conditional source sets for Metro/Hilt
                 configureAndroidSourceSets(useMetro)
 
+                // Configure test runner
+                configureTestRunner()
+
                 dependencies {
                     "implementation"(libs.findLibrary("hilt.android").get())
                     "implementation"(project(":core:metro"))
@@ -82,6 +85,18 @@ private fun Project.configureAndroidSourceSets(useMetro: Boolean) {
             getByName("main") {
                 java.srcDir(kotlinSourceDir)
             }
+        }
+    }
+}
+
+private fun Project.configureTestRunner() {
+    listOf(
+        extensions.findByType<ApplicationExtension>(),
+        extensions.findByType<LibraryExtension>(),
+    ).forEach { extension ->
+        extension?.defaultConfig {
+            testInstrumentationRunner =
+                "com.google.samples.apps.nowinandroid.core.metro.test.MetroTestRunner"
         }
     }
 }
