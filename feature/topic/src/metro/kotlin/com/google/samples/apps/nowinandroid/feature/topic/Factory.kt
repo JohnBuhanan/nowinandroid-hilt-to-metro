@@ -16,9 +16,9 @@
 
 package com.google.samples.apps.nowinandroid.feature.topic
 
-import com.google.samples.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactory
-import com.google.samples.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactoryKey
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactory
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ManualViewModelAssistedFactoryKey
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.assisted.AssistedFactory
 import dev.zacsweers.metro.ContributesIntoMap
 

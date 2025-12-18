@@ -14,6 +14,21 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.test
+package com.google.samples.apps.nowinandroid.core.metro.worker
 
-interface MetroTest
+import androidx.work.Configuration
+import androidx.work.WorkerFactory
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import javax.inject.Singleton
+
+@ContributesTo(AppScope::class)
+interface ConfigurationModule {
+    @Provides
+    @Singleton
+    fun provideConfiguration(workerFactory: WorkerFactory): Configuration =
+        Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
+}

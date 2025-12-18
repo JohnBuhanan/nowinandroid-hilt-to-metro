@@ -14,28 +14,37 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.core.metro.application
 
-import android.app.Activity
+import android.app.Application
+import android.content.Context
+import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.MembersInjector
 import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Provides
+import javax.inject.Singleton
 import kotlin.reflect.KClass
 
-@GraphExtension(scope = ActivityScope::class)
-interface ActivityGraph {
+@Singleton
+@GraphExtension(scope = AppScope::class)
+interface AppGraph {
     @Multibinds(allowEmpty = true)
-    val activityMembersInjectors: Map<KClass<*>, MembersInjector<Activity>>
+    val testMembersInjector: Map<KClass<*>, MembersInjector<MetroTest>>
 
-    @Provides
-    fun provideActivity(currentActivityProvider: CurrentActivityProvider): Activity =
-        currentActivityProvider.instance
+    @Multibinds(allowEmpty = true)
+    val applicationMembersInjector: Map<KClass<*>, MembersInjector<Application>>
 
-    @ContributesTo(ActivityRetainedScope::class)
+    @ContributesTo(MetroAppScope::class)
     @GraphExtension.Factory
     fun interface Factory {
-        fun create(@Provides currentActivityProvider: CurrentActivityProvider): ActivityGraph
+        fun create(@ApplicationContext @Provides application: Application): AppGraph
     }
+
+    @ApplicationContext
+    @Provides
+    fun provideContext(@ApplicationContext application: Application): Context = application
 }

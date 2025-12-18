@@ -14,16 +14,18 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro
+package com.google.samples.apps.nowinandroid.core.metro.fragment
 
-import com.google.samples.apps.nowinandroid.core.metro.BuildConfig
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.GraphExtension
 
-/**
- * Configuration values exposed from Metro module that can be used by dependent modules.
- */
-object MetroConfig {
-    /**
-     * Flag indicating whether Metro is enabled from Gradle properties.
-     */
-    const val USE_METRO: Boolean = BuildConfig.USE_METRO
+@GraphExtension(scope = FragmentScope::class)
+interface FragmentGraph {
+
+    @ContributesTo(ActivityScope::class)
+    @GraphExtension.Factory
+    fun interface Factory {
+        fun create(): FragmentGraph
+    }
 }

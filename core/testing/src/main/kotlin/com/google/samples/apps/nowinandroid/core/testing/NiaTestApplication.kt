@@ -17,7 +17,7 @@
 package com.google.samples.apps.nowinandroid.core.testing
 
 import android.app.Application
-import com.google.samples.nowinandroid.core.metro.application.AppGraph
+import com.google.samples.apps.nowinandroid.core.metro.application.AppGraph
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ClassKey

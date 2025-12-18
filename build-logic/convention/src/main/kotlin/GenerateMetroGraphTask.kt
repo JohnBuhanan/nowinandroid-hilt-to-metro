@@ -52,31 +52,34 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
         val metroGraphInterface = TypeSpec.interfaceBuilder("MetroGraph")
             .addAnnotation(
                 AnnotationSpec.builder(
-                    ClassName("dev.zacsweers.metro", "DependencyGraph")
+                    ClassName("dev.zacsweers.metro", "DependencyGraph"),
                 )
-                    .addMember("scope = %T::class", ClassName(
-                        "com.google.samples.nowinandroid.core.metro.application",
-                        "MetroAppScope"
-                    ))
-                    .build()
+                    .addMember(
+                        "scope = %T::class",
+                        ClassName(
+                            "com.google.samples.apps.nowinandroid.core.metro.application",
+                            "MetroAppScope",
+                        ),
+                    )
+                    .build(),
             )
             .addFunction(
                 FunSpec.builder("provideContext")
                     .addAnnotation(
-                        ClassName("dagger.hilt.android.qualifiers", "ApplicationContext")
+                        ClassName("dagger.hilt.android.qualifiers", "ApplicationContext"),
                     )
                     .addAnnotation(
-                        ClassName("dev.zacsweers.metro", "Provides")
+                        ClassName("dev.zacsweers.metro", "Provides"),
                     )
                     .addParameter(
                         ParameterSpec.builder(
                             "application",
-                            ClassName("android.app", "Application")
+                            ClassName("android.app", "Application"),
                         )
                             .addAnnotation(
-                                ClassName("dagger.hilt.android.qualifiers", "ApplicationContext")
+                                ClassName("dagger.hilt.android.qualifiers", "ApplicationContext"),
                             )
-                            .build()
+                            .build(),
                     )
                     .returns(ClassName("android.content", "Context"))
                     .addStatement("return application")
@@ -85,9 +88,9 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
                         Due to limitation with ApplicationContext annotation, we have this duplicate Provides below.
                         If we simply used a different qualifier like @Named("ApplicationContext"),
                         then this would not be required.
-                        """.trimIndent()
+                        """.trimIndent(),
                     )
-                    .build()
+                    .build(),
             )
             .build()
 

@@ -19,7 +19,7 @@ package com.google.samples.apps.nowinandroid.core.testing
 import android.app.Application
 import android.content.Context
 import androidx.test.runner.AndroidJUnitRunner
-import com.google.samples.nowinandroid.core.metro.MetroConfig
+import com.google.samples.apps.nowinandroid.core.metro.MetroConfig
 import dagger.hilt.android.testing.HiltTestApplication
 
 class NiaTestRunner : AndroidJUnitRunner() {

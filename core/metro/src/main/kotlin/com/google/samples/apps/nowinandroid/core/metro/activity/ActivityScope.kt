@@ -13,6 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.core.metro.activity
 
 public abstract class ActivityScope private constructor()

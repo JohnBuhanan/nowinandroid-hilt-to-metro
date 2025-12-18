@@ -19,9 +19,9 @@ package com.google.samples.apps.nowinandroid.ui.interests2pane
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.navigation.toRoute
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelKey
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelScope
 import com.google.samples.apps.nowinandroid.feature.interests.navigation.InterestsRoute
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelKey
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.zacsweers.metro.ContributesIntoMap
 import kotlinx.coroutines.flow.StateFlow

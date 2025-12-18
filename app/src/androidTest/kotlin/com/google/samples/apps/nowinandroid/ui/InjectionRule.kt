@@ -18,9 +18,9 @@ package com.google.samples.apps.nowinandroid.ui
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.google.samples.apps.nowinandroid.core.metro.MetroConfig
+import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
 import com.google.samples.apps.nowinandroid.core.testing.NiaTestApplication
-import com.google.samples.nowinandroid.core.metro.MetroConfig
-import com.google.samples.nowinandroid.core.metro.test.MetroTest
 import dagger.hilt.android.testing.HiltAndroidRule
 import org.junit.rules.TestRule
 import org.junit.runner.Description

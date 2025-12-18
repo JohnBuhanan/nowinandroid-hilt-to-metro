@@ -1,6 +1,6 @@
 // Copyright (C) 2025 Zac Sweers
 // SPDX-License-Identifier: Apache-2.0
-package com.google.samples.nowinandroid.core.metro.worker
+package com.google.samples.apps.nowinandroid.core.metro.worker
 
 import android.content.Context
 import androidx.work.ListenableWorker

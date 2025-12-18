@@ -14,6 +14,6 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.core.metro.application
 
-abstract class ActivityRetainedScope private constructor()
+abstract class MetroAppScope private constructor()

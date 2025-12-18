@@ -22,7 +22,7 @@ import android.view.Window
 import androidx.lifecycle.ViewModelProvider
 import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.JankStats.OnFrameListener
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedScope
 import dagger.BindsOptionalOf
 import dagger.Module
 import dagger.Provides

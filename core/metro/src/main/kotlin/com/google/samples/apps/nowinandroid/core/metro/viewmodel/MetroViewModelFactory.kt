@@ -14,20 +14,21 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.viewmodel
+package com.google.samples.apps.nowinandroid.core.metro.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedScope
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedGraph
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedScope
+
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.Provider
 import kotlin.reflect.KClass
 
 /**
- * A [androidx.lifecycle.ViewModelProvider.Factory] that uses an injected map of [kotlin.reflect.KClass] to [Provider] of [androidx.lifecycle.ViewModel]
+ * A [ViewModelProvider.Factory] that uses an injected map of [KClass] to [Provider] of [ViewModel]
  * to create ViewModels.
  */
 @ContributesBinding(ActivityRetainedScope::class)

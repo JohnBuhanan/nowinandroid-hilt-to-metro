@@ -23,11 +23,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.samples.apps.nowinandroid.core.data.repository.UserDataRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.UserNewsResourceRepository
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelKey
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelScope
 import com.google.samples.apps.nowinandroid.core.model.data.UserNewsResource
 import com.google.samples.apps.nowinandroid.core.ui.NewsFeedUiState
 import com.google.samples.apps.nowinandroid.core.ui.NewsFeedUiState.Loading
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelKey
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.zacsweers.metro.ContributesIntoMap
 import kotlinx.coroutines.flow.SharingStarted

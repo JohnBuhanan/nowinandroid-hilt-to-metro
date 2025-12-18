@@ -14,13 +14,18 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.core.metro.activity
 
-import android.app.Activity
-import dev.zacsweers.metro.MapKey
-import kotlin.reflect.KClass
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.GraphExtension
 
-/** A [dev.zacsweers.metro.MapKey] annotation for binding Activities in a multibinding map. */
-@MapKey
-@Target(AnnotationTarget.CLASS)
-annotation class ActivityKey(val value: KClass<out Activity>)
+@GraphExtension(scope = ActivityRetainedScope::class)
+interface ActivityRetainedGraph {
+
+    @ContributesTo(AppScope::class)
+    @GraphExtension.Factory
+    fun interface Factory {
+        fun create(): ActivityRetainedGraph
+    }
+}

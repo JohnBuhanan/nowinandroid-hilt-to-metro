@@ -14,18 +14,15 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.activity
+package com.google.samples.apps.nowinandroid.core.metro.worker
 
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesTo
-import dev.zacsweers.metro.GraphExtension
+import android.content.Context
+import androidx.work.ListenableWorker
+import androidx.work.WorkerParameters
 
-@GraphExtension(scope = ActivityRetainedScope::class)
-interface ActivityRetainedGraph {
-
-    @ContributesTo(AppScope::class)
-    @GraphExtension.Factory
-    fun interface Factory {
-        fun create(): ActivityRetainedGraph
-    }
+/**
+ * Interface for assisted factories that create workers.
+ */
+interface WorkerAssistedFactory<T : ListenableWorker> {
+    fun create(appContext: Context, workerParams: WorkerParameters): T
 }

@@ -1,4 +1,4 @@
-package com.google.samples.nowinandroid.core.metro.worker
+package com.google.samples.apps.nowinandroid.core.metro.worker
 
 import androidx.work.ListenableWorker
 import dev.zacsweers.metro.MapKey

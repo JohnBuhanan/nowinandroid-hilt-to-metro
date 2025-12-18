@@ -14,15 +14,6 @@
  * limitations under the License.
  */
 
-package com.google.samples.nowinandroid.core.metro.worker
+package com.google.samples.apps.nowinandroid.core.metro.activity
 
-import android.content.Context
-import androidx.work.ListenableWorker
-import androidx.work.WorkerParameters
-
-/**
- * Interface for assisted factories that create workers.
- */
-interface WorkerAssistedFactory<T : ListenableWorker> {
-    fun create(appContext: Context, workerParams: WorkerParameters): T
-}
+abstract class ActivityRetainedScope private constructor()

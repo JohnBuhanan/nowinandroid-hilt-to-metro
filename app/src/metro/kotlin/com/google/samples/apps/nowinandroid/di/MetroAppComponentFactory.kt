@@ -27,10 +27,10 @@ import android.os.Bundle
 import android.util.Log
 import androidx.annotation.Keep
 import androidx.core.app.AppComponentFactory
-import com.google.samples.nowinandroid.core.metro.activity.ActivityGraph
-import com.google.samples.nowinandroid.core.metro.activity.ActivityRetainedGraph
-import com.google.samples.nowinandroid.core.metro.activity.CurrentActivityProvider
-import com.google.samples.nowinandroid.core.metro.application.AppGraph
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityGraph
+import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedGraph
+import com.google.samples.apps.nowinandroid.core.metro.activity.CurrentActivityProvider
+import com.google.samples.apps.nowinandroid.core.metro.application.AppGraph
 import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 

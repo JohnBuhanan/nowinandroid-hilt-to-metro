@@ -27,10 +27,10 @@ import com.google.samples.apps.nowinandroid.core.data.repository.UserDataReposit
 import com.google.samples.apps.nowinandroid.core.data.repository.UserNewsResourceRepository
 import com.google.samples.apps.nowinandroid.core.data.util.SyncManager
 import com.google.samples.apps.nowinandroid.core.domain.GetFollowableTopicsUseCase
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelKey
+import com.google.samples.apps.nowinandroid.core.metro.viewmodel.ViewModelScope
 import com.google.samples.apps.nowinandroid.core.notifications.DEEP_LINK_NEWS_RESOURCE_ID_KEY
 import com.google.samples.apps.nowinandroid.core.ui.NewsFeedUiState
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelKey
-import com.google.samples.nowinandroid.core.metro.viewmodel.ViewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.zacsweers.metro.ContributesIntoMap
 import kotlinx.coroutines.flow.Flow
