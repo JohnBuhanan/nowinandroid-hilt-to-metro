@@ -148,6 +148,11 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
     }
 
     private fun buildCreateAppGraphFunction(packageName: String): FunSpec {
+        val appGraphFactoryType = ClassName(
+            "com.google.samples.apps.nowinandroid.core.metro.application",
+            "AppGraph",
+        ).nestedClass("Factory")
+        
         return FunSpec.builder("createAppGraph")
             .addModifiers(KModifier.OVERRIDE)
             .addParameter(
@@ -162,17 +167,11 @@ abstract class GenerateMetroGraphTask : DefaultTask() {
                     "AppGraph",
                 ),
             )
-            .addCode(
-                CodeBlock.builder()
-                    .add("return (")
-                    .add("%M", MemberName("dev.zacsweers.metro", "createGraph"))
-                    .add("<%T>()", ClassName(packageName, "MetroGraph"))
-                    .add(" as %T", ClassName(
-                        "com.google.samples.apps.nowinandroid.core.metro.application",
-                        "AppGraph", "Factory"
-                    ))
-                    .addStatement(").create(app)")
-                    .build(),
+            .addStatement(
+                "return (%M<%T>() as %T).create(app)",
+                MemberName("dev.zacsweers.metro", "createGraph"),
+                ClassName(packageName, "MetroGraph"),
+                appGraphFactoryType,
             )
             .build()
     }
