@@ -32,7 +32,7 @@ import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 private const val METRO_PACKAGE_NAME = "com.google.samples.apps.nowinandroid.di"
-private const val METRO_APP_COMPONENT_FACTORY = "$METRO_PACKAGE_NAME.MetroAppComponentFactory"
+private const val METRO_APP_COMPONENT_FACTORY = "$METRO_PACKAGE_NAME.GeneratedMetroAppComponentFactory"
 private const val APP_COMPONENT_FACTORY_KEY = "appComponentFactory"
 
 class HiltConventionPlugin : Plugin<Project> {

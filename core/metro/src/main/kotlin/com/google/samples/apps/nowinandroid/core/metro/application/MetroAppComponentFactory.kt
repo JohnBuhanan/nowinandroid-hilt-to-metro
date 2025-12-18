@@ -26,49 +26,37 @@ import androidx.core.app.AppComponentFactory
 import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.apps.nowinandroid.core.metro.activity.CurrentActivityProvider
-import com.google.samples.nowinandroid.di.MetroGraph
-import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 
 /**
- * AppComponentFactory that manages ActivityRetainedGraph and ActivityGraph lifecycle.
+ * Abstract base AppComponentFactory that manages ActivityRetainedGraph and ActivityGraph lifecycle.
  *
  * - ActivityRetainedGraph: Created when activity is instantiated, survives configuration changes
  * - ActivityGraph: Created in onCreate, destroyed in onDestroy (does NOT survive config changes)
  *
  * Activities are created normally (no constructor injection), and member injection happens
  * in onCreate via the ActivityGraph.
+ *
+ * Subclasses must implement [createAppGraph] to provide the Metro-generated graph.
  */
-@Keep
-class MetroAppComponentFactory : AppComponentFactory() {
+abstract class MetroAppComponentFactory : AppComponentFactory() {
     lateinit var appGraph: AppGraph
     private val activityRetainedGraphs = WeakHashMap<Activity, ActivityRetainedGraph>()
     private val activityGraphs = WeakHashMap<Activity, ActivityGraph>()
 
+    /**
+     * Create the AppGraph for this application.
+     * Implementations should call createGraph<MetroGraph>() and cast it appropriately.
+     */
+    protected abstract fun createAppGraph(app: Application): AppGraph
+
     override fun instantiateApplicationCompat(cl: ClassLoader, className: String): Application {
         val app = super.instantiateApplicationCompat(cl, className)
 
-        appGraph = (createGraph<MetroGraph>() as AppGraph.Factory).create(app)
+        appGraph = createAppGraph(app)
 
         // Inject members into the Application
-        Log.d("MetroAppComponentFactory", "Application class: ${app::class}")
-        Log.d(
-            "MetroAppComponentFactory",
-            "Application members injector map keys: ${appGraph.applicationMembersInjector.keys}",
-        )
-        Log.d(
-            "MetroAppComponentFactory",
-            "Application members injector map: ${appGraph.applicationMembersInjector}",
-        )
-
-        val injector = appGraph.applicationMembersInjector[app::class]
-        if (injector != null) {
-            Log.d("MetroAppComponentFactory", "Found injector for ${app::class}, injecting...")
-            injector.injectMembers(app)
-            Log.d("MetroAppComponentFactory", "Successfully injected ${app::class}")
-        } else {
-            Log.e("MetroAppComponentFactory", "No injector found for ${app::class}!")
-        }
+        appGraph.applicationMembersInjector[app::class]?.injectMembers(app)
 
         // Register global lifecycle callback to manage ActivityGraph lifecycle and member injection
         app.registerActivityLifecycleCallbacks(
