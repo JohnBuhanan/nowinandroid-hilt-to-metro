@@ -47,6 +47,7 @@ dependencies {
     implementation(libs.metro.gradlePlugin)
     compileOnly(libs.room.gradlePlugin)
     implementation(libs.truth)
+    implementation(libs.kotlinpoet)
     lintChecks(libs.androidx.lint.gradle)
 }
 
