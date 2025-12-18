@@ -14,6 +14,6 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.core.metro.application
+package com.google.samples.apps.nowinandroid.core.metro.test
 
 interface MetroTest

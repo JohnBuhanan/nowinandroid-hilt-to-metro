@@ -37,12 +37,12 @@ import com.google.samples.apps.nowinandroid.MainActivity
 import com.google.samples.apps.nowinandroid.R
 import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
-import com.google.samples.apps.nowinandroid.core.metro.application.MetroTest
+import com.google.samples.apps.nowinandroid.core.metro.test.InjectionRule
+import com.google.samples.apps.nowinandroid.core.metro.test.MetroTest
+import com.google.samples.apps.nowinandroid.core.metro.test.TestAppScope
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.rules.GrantPostNotificationsPermissionRule
-import com.google.samples.apps.nowinandroid.core.metro.test.InjectionRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ClassKey
 import dev.zacsweers.metro.ContributesTo
@@ -59,7 +59,7 @@ import com.google.samples.apps.nowinandroid.feature.foryou.R as FeatureForyouR
 import com.google.samples.apps.nowinandroid.feature.search.R as FeatureSearchR
 import com.google.samples.apps.nowinandroid.feature.settings.R as SettingsR
 
-@ContributesTo(AppScope::class)
+@ContributesTo(TestAppScope::class)
 interface NavigationTestModule {
     @Binds
     @IntoMap

@@ -16,7 +16,6 @@
 
 package com.google.samples.apps.nowinandroid.core.metro.test
 
-import com.google.samples.apps.nowinandroid.core.metro.application.MetroTest
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension

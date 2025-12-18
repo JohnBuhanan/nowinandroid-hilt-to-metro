@@ -16,10 +16,8 @@
 
 package com.google.samples.apps.nowinandroid.core.metro.test
 
-import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.google.samples.apps.nowinandroid.core.metro.MetroConfig
-import com.google.samples.apps.nowinandroid.core.metro.application.MetroTest
 import dagger.hilt.android.testing.HiltAndroidRule
 import org.junit.rules.TestRule
 import org.junit.runner.Description
@@ -49,8 +47,6 @@ import org.junit.runners.model.Statement
 class InjectionRule(private val testInstance: MetroTest) : TestRule {
 
     private val delegateRule: TestRule by lazy {
-        val app = ApplicationProvider.getApplicationContext<Application>()
-
         if (MetroConfig.USE_METRO) {
             // Metro build: use Metro injection
             MetroInjectionRule(testInstance)
@@ -81,12 +77,14 @@ class InjectionRule(private val testInstance: MetroTest) : TestRule {
     private class MetroInjectionRule(
         private val testInstance: MetroTest,
     ) : TestRule {
-
+        private val metroTestApplication =
+            ApplicationProvider.getApplicationContext<MetroTestApplication>()
+        lateinit var testAppGraph: TestAppGraph
         fun inject() {
-            val app = ApplicationProvider.getApplicationContext<NiaTestApplication>()
-            val nia = app.appGraph
-
-            nia.testMembersInjector[testInstance::class]!!.injectMembers(testInstance)
+            if (!::testAppGraph.isInitialized) {
+                testAppGraph = (metroTestApplication.appGraph as TestAppGraph.Factory).create()
+            }
+            testAppGraph.testMembersInjector[testInstance::class]!!.injectMembers(testInstance)
         }
 
         override fun apply(base: Statement, description: Description): Statement {

@@ -25,7 +25,7 @@ import dagger.hilt.android.testing.HiltTestApplication
 class MetroTestRunner : AndroidJUnitRunner() {
     override fun newApplication(cl: ClassLoader, name: String, context: Context): Application {
         val testApplicationClass = if (MetroConfig.USE_METRO) {
-            NiaTestApplication::class.java.name
+            MetroTestApplication::class.java.name
         } else {
             HiltTestApplication::class.java.name
         }

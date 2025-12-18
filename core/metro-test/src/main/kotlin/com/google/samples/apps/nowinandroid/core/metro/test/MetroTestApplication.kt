@@ -22,19 +22,19 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ClassKey
 import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.IntoMap
 import dev.zacsweers.metro.MembersInjector
-import javax.inject.Inject
 
 @ContributesTo(AppScope::class)
-interface NiaTestApplicationModule {
+interface MetroTestApplicationModule {
     @Binds
     @IntoMap
-    @ClassKey(NiaTestApplication::class)
-    fun bindsNiaTestApplication(instance: MembersInjector<NiaTestApplication>): MembersInjector<Application>
+    @ClassKey(MetroTestApplication::class)
+    fun bindsMetroTestApplication(instance: MembersInjector<MetroTestApplication>): MembersInjector<Application>
 }
 
-class NiaTestApplication : Application() {
+class MetroTestApplication : Application() {
     @Inject
     lateinit var appGraph: AppGraph
 }

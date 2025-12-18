@@ -32,9 +32,6 @@ import kotlin.reflect.KClass
 @GraphExtension(scope = AppScope::class)
 interface AppGraph {
     @Multibinds(allowEmpty = true)
-    val testMembersInjector: Map<KClass<*>, MembersInjector<MetroTest>>
-
-    @Multibinds(allowEmpty = true)
     val applicationMembersInjector: Map<KClass<*>, MembersInjector<Application>>
 
     @ContributesTo(MetroAppScope::class)
