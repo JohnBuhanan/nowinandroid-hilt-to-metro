@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.apps.nowinandroid.core.metro.application
 
 import android.app.Activity
 import android.app.Application

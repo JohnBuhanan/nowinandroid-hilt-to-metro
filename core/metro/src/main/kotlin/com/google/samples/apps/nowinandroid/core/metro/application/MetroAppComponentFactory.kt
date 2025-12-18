@@ -14,11 +14,7 @@
  * limitations under the License.
  */
 
-/*
- * © 2025 Tinder LLC
- */
-
-package com.google.samples.apps.nowinandroid.di
+package com.google.samples.apps.nowinandroid.core.metro.application
 
 import android.app.Activity
 import android.app.Application
@@ -30,7 +26,7 @@ import androidx.core.app.AppComponentFactory
 import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityGraph
 import com.google.samples.apps.nowinandroid.core.metro.activity.ActivityRetainedGraph
 import com.google.samples.apps.nowinandroid.core.metro.activity.CurrentActivityProvider
-import com.google.samples.apps.nowinandroid.core.metro.application.AppGraph
+import com.google.samples.nowinandroid.di.MetroGraph
 import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 
@@ -49,29 +45,30 @@ class MetroAppComponentFactory : AppComponentFactory() {
     private val activityRetainedGraphs = WeakHashMap<Activity, ActivityRetainedGraph>()
     private val activityGraphs = WeakHashMap<Activity, ActivityGraph>()
 
-    override fun instantiateActivityCompat(
-        cl: ClassLoader,
-        className: String,
-        intent: Intent?,
-    ): Activity {
-        // Create activity normally (no constructor injection)
-        val activity = super.instantiateActivityCompat(cl, className, intent)
-
-        // Create ActivityRetainedGraph for this activity
-        val activityRetainedGraph = (appGraph as ActivityRetainedGraph.Factory).create()
-
-        activityRetainedGraphs[activity] = activityRetainedGraph
-
-        return activity
-    }
-
     override fun instantiateApplicationCompat(cl: ClassLoader, className: String): Application {
         val app = super.instantiateApplicationCompat(cl, className)
 
         appGraph = (createGraph<MetroGraph>() as AppGraph.Factory).create(app)
 
         // Inject members into the Application
-        appGraph.applicationMembersInjector[app::class]?.injectMembers(app)
+        Log.d("MetroAppComponentFactory", "Application class: ${app::class}")
+        Log.d(
+            "MetroAppComponentFactory",
+            "Application members injector map keys: ${appGraph.applicationMembersInjector.keys}",
+        )
+        Log.d(
+            "MetroAppComponentFactory",
+            "Application members injector map: ${appGraph.applicationMembersInjector}",
+        )
+
+        val injector = appGraph.applicationMembersInjector[app::class]
+        if (injector != null) {
+            Log.d("MetroAppComponentFactory", "Found injector for ${app::class}, injecting...")
+            injector.injectMembers(app)
+            Log.d("MetroAppComponentFactory", "Successfully injected ${app::class}")
+        } else {
+            Log.e("MetroAppComponentFactory", "No injector found for ${app::class}!")
+        }
 
         // Register global lifecycle callback to manage ActivityGraph lifecycle and member injection
         app.registerActivityLifecycleCallbacks(
@@ -106,6 +103,22 @@ class MetroAppComponentFactory : AppComponentFactory() {
         )
 
         return app
+    }
+
+    override fun instantiateActivityCompat(
+        cl: ClassLoader,
+        className: String,
+        intent: Intent?,
+    ): Activity {
+        // Create activity normally (no constructor injection)
+        val activity = super.instantiateActivityCompat(cl, className, intent)
+
+        // Create ActivityRetainedGraph for this activity
+        val activityRetainedGraph = (appGraph as ActivityRetainedGraph.Factory).create()
+
+        activityRetainedGraphs[activity] = activityRetainedGraph
+
+        return activity
     }
 
     /**
