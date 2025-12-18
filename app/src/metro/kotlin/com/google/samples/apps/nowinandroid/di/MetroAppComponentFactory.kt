@@ -41,19 +41,6 @@ import dev.zacsweers.metro.createGraph
 import java.util.WeakHashMap
 
 /**
- * Helper interface for ActivityLifecycleCallbacks with default no-op implementations.
- */
-interface SimpleActivityLifecycleCallbacks : Application.ActivityLifecycleCallbacks {
-    override fun onActivityCreated(activity: Activity, bundle: Bundle?) {}
-    override fun onActivityStarted(activity: Activity) {}
-    override fun onActivityResumed(activity: Activity) {}
-    override fun onActivityPaused(activity: Activity) {}
-    override fun onActivityStopped(activity: Activity) {}
-    override fun onActivitySaveInstanceState(activity: Activity, bundle: Bundle) {}
-    override fun onActivityDestroyed(activity: Activity) {}
-}
-
-/**
  * AppComponentFactory that manages ActivityRetainedGraph and ActivityGraph lifecycle.
  *
  * - ActivityRetainedGraph: Created when activity is instantiated, survives configuration changes
