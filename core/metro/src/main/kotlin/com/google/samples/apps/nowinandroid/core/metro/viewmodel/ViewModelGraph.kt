@@ -14,10 +14,6 @@
  * limitations under the License.
  */
 
-/*
- * © 2025 Tinder LLC
- */
-
 package com.google.samples.apps.nowinandroid.core.metro.viewmodel
 
 import android.app.Application
